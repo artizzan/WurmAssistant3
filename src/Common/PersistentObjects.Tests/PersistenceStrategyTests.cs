@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using AldursLab.PersistentObjects.Persistence;
 using AldursLab.Testing;
@@ -8,7 +8,7 @@ using NUnit.Framework;
 
 namespace AldursLab.PersistentObjects.Tests
 {
-    public class PersistenceStrategyTests : AssertionHelper
+    public class PersistenceStrategyTests
     {
         SqlitePersistenceStrategy strategy;
 
@@ -54,9 +54,9 @@ namespace AldursLab.PersistentObjects.Tests
             var data2 = strategy.TryLoad(entityName1, entityKey2);
             var data3 = strategy.TryLoad(entityName2, entityKey1);
 
-            Expect(data1, EqualTo(Contents1));
-            Expect(data2, EqualTo(Contents2));
-            Expect(data3, EqualTo(Contents3));
+            Assert.That(data1, Is.EqualTo(Contents1));
+            Assert.That(data2, Is.EqualTo(Contents2));
+            Assert.That(data3, Is.EqualTo(Contents3));
         }
 
         [Test]
@@ -66,7 +66,7 @@ namespace AldursLab.PersistentObjects.Tests
 
             var newStrategy = CreatePersistenceStrategy();
             var data = newStrategy.TryLoad(entityName1, entityKey1);
-            Expect(data, EqualTo(Contents1));
+            Assert.That(data, Is.EqualTo(Contents1));
         }
     }
 }

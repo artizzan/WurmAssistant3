@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
@@ -50,21 +50,21 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Servers
         public void TryGetByName_Gets()
         {
             var server = System.GetByName(new ServerName("Exodus"));
-            Expect(server, Not.Null);
+            Assert.That(server, Is.Not.Null);
         }
 
         [Test]
         public void All_Gets()
         {
             var servers = System.All.ToArray();
-            Expect(servers.Length, GreaterThan(0));
+            Assert.That(servers.Length, Is.GreaterThan(0));
         }
 
         [Test]
         public void GetsForUnknownServer()
         {
             var server = System.GetByName(new ServerName("Idonotexist"));
-            Expect(server.ServerGroup, EqualTo(new ServerGroup("SERVERSCOPED:IDONOTEXIST")));
+            Assert.That(server.ServerGroup, Is.EqualTo(new ServerGroup("SERVERSCOPED:IDONOTEXIST")));
         }
 
         [TestFixture]
@@ -94,8 +94,8 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Servers
             [Test]
             public void GetsServer_HasCorrectProperties()
             {
-                Expect(server.ServerGroup, EqualTo(new ServerGroup("FREEDOM")));
-                Expect(server.ServerName, EqualTo(serverName));
+                Assert.That(server.ServerGroup, Is.EqualTo(new ServerGroup("FREEDOM")));
+                Assert.That(server.ServerName, Is.EqualTo(serverName));
             }
 
             [Test]
@@ -103,8 +103,8 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Servers
             {
                 var uptime = await server.TryGetCurrentUptimeAsync();
                 var datetime = await server.TryGetCurrentTimeAsync();
-                Expect(uptime, GreaterThanOrEqualTo(new TimeSpan(1, 23, 22)));
-                Expect(datetime, GreaterThanOrEqualTo(new WurmDateTime(1045, WurmStarfall.Snake, 2, WurmDay.Luck, 21, 07, 50)));
+                Assert.That(uptime, Is.GreaterThanOrEqualTo(new TimeSpan(1, 23, 22)));
+                Assert.That(datetime, Is.GreaterThanOrEqualTo(new WurmDateTime(1045, WurmStarfall.Snake, 2, WurmDay.Luck, 21, 07, 50)));
             }
 
             [Test]
@@ -112,8 +112,8 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Servers
             {
                 var uptime = await server.TryGetCurrentUptimeAsync();
                 var datetime = await server.TryGetCurrentTimeAsync();
-                Expect(uptime, EqualTo(new TimeSpan(2, 6, 19, 32)));
-                Expect(datetime, EqualTo(new WurmDateTime(1045, WurmStarfall.Snake, 2, WurmDay.Wurm, 04, 05, 22)));
+                Assert.That(uptime, Is.EqualTo(new TimeSpan(2, 6, 19, 32)));
+                Assert.That(datetime, Is.EqualTo(new WurmDateTime(1045, WurmStarfall.Snake, 2, WurmDay.Wurm, 04, 05, 22)));
             }
 
             [Test]
@@ -135,8 +135,8 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Servers
 
                 var uptime = await server.TryGetCurrentUptimeAsync();
                 var datetime = await server.TryGetCurrentTimeAsync();
-                Expect(uptime, EqualTo(new TimeSpan(3, 15, 30, 0)));
-                Expect(datetime, EqualTo(new WurmDateTime(1045, WurmStarfall.Snake, 2, WurmDay.Ant, 12, 01, 40)));
+                Assert.That(uptime, Is.EqualTo(new TimeSpan(3, 15, 30, 0)));
+                Assert.That(datetime, Is.EqualTo(new WurmDateTime(1045, WurmStarfall.Snake, 2, WurmDay.Ant, 12, 01, 40)));
             }
 
             [Test]
@@ -156,8 +156,8 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Servers
 
                 var uptime = await server.TryGetCurrentUptimeAsync();
                 var datetime = await server.TryGetCurrentTimeAsync();
-                Expect(uptime, EqualTo(new TimeSpan(3, 15, 30, 0)));
-                Expect(datetime, EqualTo(new WurmDateTime(1045, WurmStarfall.Snake, 2, WurmDay.Ant, 12, 01, 40)));
+                Assert.That(uptime, Is.EqualTo(new TimeSpan(3, 15, 30, 0)));
+                Assert.That(datetime, Is.EqualTo(new WurmDateTime(1045, WurmStarfall.Snake, 2, WurmDay.Ant, 12, 01, 40)));
             }
 
             [Test]
@@ -199,8 +199,8 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Servers
 
                 var uptime = await unknownServer.TryGetCurrentUptimeAsync();
                 var datetime = await unknownServer.TryGetCurrentTimeAsync();
-                Expect(uptime, EqualTo(new TimeSpan(3, 15, 30, 0)));
-                Expect(datetime, EqualTo(new WurmDateTime(1045, WurmStarfall.Snake, 2, WurmDay.Ant, 12, 01, 40)));
+                Assert.That(uptime, Is.EqualTo(new TimeSpan(3, 15, 30, 0)));
+                Assert.That(datetime, Is.EqualTo(new WurmDateTime(1045, WurmStarfall.Snake, 2, WurmDay.Ant, 12, 01, 40)));
             }
         }
 

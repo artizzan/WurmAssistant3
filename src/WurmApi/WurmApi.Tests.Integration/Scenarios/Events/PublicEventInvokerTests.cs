@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Threading;
 using AldursLab.WurmApi.Modules.Events;
@@ -10,7 +10,7 @@ using Telerik.JustMock;
 
 namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Events
 {
-    public class PublicEventInvokerTests : AssertionHelper
+    public class PublicEventInvokerTests
     {
         readonly IWurmApiLogger logger = Mock.Create<IWurmApiLogger>().RedirectToTraceOut();
         PublicEventInvoker invoker;
@@ -38,7 +38,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Events
         public void InvokesEvents()
         {
             var handle = invoker.Create(OnFoovent, TimeSpan.Zero);
-            Expect(eventAwaiter.Invocations.Count(), EqualTo(0));
+            Assert.That(eventAwaiter.Invocations.Count(), Is.EqualTo(0));
 
             invoker.Trigger(handle);
 
@@ -49,7 +49,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Events
         public void RespectsEventDelay()
         {
             var handle = invoker.Create(OnFoovent, TimeSpan.FromMilliseconds(500));
-            Expect(eventAwaiter.Invocations.Count(), EqualTo(0));
+            Assert.That(eventAwaiter.Invocations.Count(), Is.EqualTo(0));
 
             invoker.Trigger(handle);
 
@@ -58,7 +58,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Events
             invoker.Trigger(handle);
 
             Thread.Sleep(5);
-            Expect(eventAwaiter.Invocations.Count(), EqualTo(1));
+            Assert.That(eventAwaiter.Invocations.Count(), Is.EqualTo(1));
 
             eventAwaiter.WaitInvocations(2);
         }
@@ -67,7 +67,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Events
         public void BundlesMultipleSignals()
         {
             var handle = invoker.Create(OnFoovent, TimeSpan.FromMilliseconds(500));
-            Expect(eventAwaiter.Invocations.Count(), EqualTo(0));
+            Assert.That(eventAwaiter.Invocations.Count(), Is.EqualTo(0));
             invoker.Trigger(handle);
 
             eventAwaiter.WaitInvocations(1);
@@ -80,7 +80,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Events
 
             Thread.Sleep(500);
 
-            Expect(eventAwaiter.Invocations.Count(), EqualTo(2));
+            Assert.That(eventAwaiter.Invocations.Count(), Is.EqualTo(2));
         }
 
         public event EventHandler<EventArgs> Foovent;

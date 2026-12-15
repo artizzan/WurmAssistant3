@@ -9,7 +9,7 @@ using NUnit.Framework;
 
 namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 {
-    public class MemberChangeNotifyingDictionaryTests : AssertionHelper
+    public class MemberChangeNotifyingDictionaryTests
     {
         [Test]
         public void NotifiesOnDictionaryChange()
@@ -21,7 +21,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.Dictionary = new MemberChangeNotifyingDictionary<string, Bar>();
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
         }
 
         [Test]
@@ -34,7 +34,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.Dictionary.Add("key", new Bar());
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
         }
 
         [Test]
@@ -49,7 +49,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.Dictionary.Remove("key");
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
         }
 
         [Test]
@@ -62,7 +62,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.Dictionary.Clear();
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
         }
 
         [Test]
@@ -75,7 +75,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.Dictionary["key"] = new Bar();
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
         }
 
         [Test]
@@ -90,7 +90,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.Dictionary["key"] = null;
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
         }
 
         [Test]
@@ -105,7 +105,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.Dictionary["key"].Value = "changed";
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
 
         }
 

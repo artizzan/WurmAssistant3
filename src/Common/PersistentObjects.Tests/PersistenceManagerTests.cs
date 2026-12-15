@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using AldursLab.PersistentObjects.Persistence;
@@ -99,7 +99,7 @@ namespace AldursLab.PersistentObjects.Tests
                 var pm = CreatePersistenceManager();
                 pm.LoadAndStartTracking(of);
 
-                Expect(of.Data, EqualTo("test"));
+                Assert.That(of.Data, Is.EqualTo("test"));
             }
         }
 
@@ -137,7 +137,7 @@ namespace AldursLab.PersistentObjects.Tests
                 var pm = CreatePersistenceManager();
                 pm.LoadAndStartTracking(o);
                 
-                Expect(o.Data, EqualTo("test"));
+                Assert.That(o.Data, Is.EqualTo("test"));
             }
         }
 
@@ -182,7 +182,7 @@ namespace AldursLab.PersistentObjects.Tests
                 var o = new SimpleObj("1");
                 var pm = CreatePersistenceManager();
                 pm.LoadAndStartTracking(o);
-                Expect(o.Data, EqualTo(null));
+                Assert.That(o.Data, Is.EqualTo(null));
             }
         }
 
@@ -197,7 +197,7 @@ namespace AldursLab.PersistentObjects.Tests
             pm.LoadAndStartTracking(o);
             o = null;
             GC.Collect(3, GCCollectionMode.Forced, true);
-            Expect(wr.IsAlive, False);
+            Assert.That(wr.IsAlive, Is.False);
         }
 
         [Test]
@@ -265,8 +265,8 @@ namespace AldursLab.PersistentObjects.Tests
                 };
                 var pm = CreatePersistenceManager(ss);
                 pm.LoadAndStartTracking(oInt);
-                Expect(oInt.Data, EqualTo(SimpleObjWithIntData.DataDefaultValue));
-                Expect(strategy.Invoked, True);
+                Assert.That(oInt.Data, Is.EqualTo(SimpleObjWithIntData.DataDefaultValue));
+                Assert.That(strategy.Invoked, Is.True);
             }
         }
 
@@ -281,7 +281,7 @@ namespace AldursLab.PersistentObjects.Tests
             var newFs = new FakeSubsystem(new FakeSubsystemComponent());
 
             var o = pm.LoadAndStartTracking(newFs, returnExistingInsteadOfException: true);
-            Expect(o, EqualTo(fs));
+            Assert.That(o, Is.EqualTo(fs));
         }
 
         PersistenceManager CreatePersistenceManager(JsonSerializationStrategy ss = null)
@@ -297,15 +297,15 @@ namespace AldursLab.PersistentObjects.Tests
 
         private void AssertAllAreDefault(FakeSubsystem fs)
         {
-            Expect(fs.InnerDataContainer_PrivateDataFieldAcsr, EqualTo("privateDataField").IgnoreCase);
-            Expect(fs.InnerDataContainer_PublicDataPropertyAcsr, EqualTo("PublicDataProperty").IgnoreCase);
-            Expect(fs.InnerDataContainer_publicDataFieldAcsr, EqualTo("publicDataField").IgnoreCase);
-            Expect(fs.OuterDataContainer.PrivateDataFieldAcsr, EqualTo("PrivateDataField").IgnoreCase);
-            Expect(fs.OuterDataContainer.PublicDataProperty, EqualTo("PublicDataProperty").IgnoreCase);
-            Expect(fs.OuterDataContainer.publicDataField, EqualTo("publicDataField").IgnoreCase);
-            Expect(fs.SomeLooseStringAcsr, EqualTo("SomeLooseString").IgnoreCase);
-            Expect(fs.SubsystemComponent.SomePrivateDataAcsr, EqualTo("SomePrivateData").IgnoreCase);
-            Expect(fs.SubsystemComponent.SomePublicData, EqualTo("SomePublicData").IgnoreCase);
+            Assert.That(fs.InnerDataContainer_PrivateDataFieldAcsr, Is.EqualTo("privateDataField").IgnoreCase);
+            Assert.That(fs.InnerDataContainer_PublicDataPropertyAcsr, Is.EqualTo("PublicDataProperty").IgnoreCase);
+            Assert.That(fs.InnerDataContainer_publicDataFieldAcsr, Is.EqualTo("publicDataField").IgnoreCase);
+            Assert.That(fs.OuterDataContainer.PrivateDataFieldAcsr, Is.EqualTo("PrivateDataField").IgnoreCase);
+            Assert.That(fs.OuterDataContainer.PublicDataProperty, Is.EqualTo("PublicDataProperty").IgnoreCase);
+            Assert.That(fs.OuterDataContainer.publicDataField, Is.EqualTo("publicDataField").IgnoreCase);
+            Assert.That(fs.SomeLooseStringAcsr, Is.EqualTo("SomeLooseString").IgnoreCase);
+            Assert.That(fs.SubsystemComponent.SomePrivateDataAcsr, Is.EqualTo("SomePrivateData").IgnoreCase);
+            Assert.That(fs.SubsystemComponent.SomePublicData, Is.EqualTo("SomePublicData").IgnoreCase);
         }
 
         private void ChangeAll(FakeSubsystem fs)
@@ -323,16 +323,16 @@ namespace AldursLab.PersistentObjects.Tests
 
         private void AssertAllChangedAfterReload(FakeSubsystem fs)
         {
-            Expect(fs.InnerDataContainer_PrivateDataFieldAcsr, EqualTo("1").IgnoreCase);
-            Expect(fs.InnerDataContainer_PublicDataPropertyAcsr, EqualTo("2").IgnoreCase);
-            Expect(fs.InnerDataContainer_publicDataFieldAcsr, EqualTo("3").IgnoreCase);
-            Expect(fs.OuterDataContainer.PrivateDataFieldAcsr, EqualTo("4").IgnoreCase);
-            Expect(fs.OuterDataContainer.PublicDataProperty, EqualTo("5").IgnoreCase);
-            Expect(fs.OuterDataContainer.publicDataField, EqualTo("6").IgnoreCase);
-            Expect(fs.SomeLooseStringAcsr, EqualTo("7").IgnoreCase);
+            Assert.That(fs.InnerDataContainer_PrivateDataFieldAcsr, Is.EqualTo("1").IgnoreCase);
+            Assert.That(fs.InnerDataContainer_PublicDataPropertyAcsr, Is.EqualTo("2").IgnoreCase);
+            Assert.That(fs.InnerDataContainer_publicDataFieldAcsr, Is.EqualTo("3").IgnoreCase);
+            Assert.That(fs.OuterDataContainer.PrivateDataFieldAcsr, Is.EqualTo("4").IgnoreCase);
+            Assert.That(fs.OuterDataContainer.PublicDataProperty, Is.EqualTo("5").IgnoreCase);
+            Assert.That(fs.OuterDataContainer.publicDataField, Is.EqualTo("6").IgnoreCase);
+            Assert.That(fs.SomeLooseStringAcsr, Is.EqualTo("7").IgnoreCase);
             // subsystem is excluded from serialization, should be default
-            Expect(fs.SubsystemComponent.SomePrivateDataAcsr, EqualTo("SomePrivateData").IgnoreCase);
-            Expect(fs.SubsystemComponent.SomePublicData, EqualTo("SomePublicData").IgnoreCase);
+            Assert.That(fs.SubsystemComponent.SomePrivateDataAcsr, Is.EqualTo("SomePrivateData").IgnoreCase);
+            Assert.That(fs.SubsystemComponent.SomePublicData, Is.EqualTo("SomePublicData").IgnoreCase);
         }
     }
 }

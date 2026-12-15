@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using AldursLab.WurmApi.Tests.Integration.Helpers;
 using AldursLab.WurmApi.Tests.Integration.Scenarios.Modules;
@@ -42,8 +42,8 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios
             const string expectedDailyContents = "Logging started 2014-01-01\r\n[01:01:01] <Source> Contents1\r\n[01:01:02] Contents2\r\n";
             const string expectedMonthlyContents = "Logging started 2014-01-01\r\n[01:01:01] <Source> Contents1\r\n[01:01:02] Contents2\r\n";
 
-            Expect(dailyContents, EqualTo(expectedDailyContents));
-            Expect(monthlyContents, EqualTo(expectedMonthlyContents));
+            Assert.That(dailyContents, Is.EqualTo(expectedDailyContents));
+            Assert.That(monthlyContents, Is.EqualTo(expectedMonthlyContents));
         }
     }
 }

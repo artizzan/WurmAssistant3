@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -42,17 +42,17 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Characters.
                 new DateTime(2012, 09, 24),
                 LogType.Skills,
                 new ServerGroup("FREEDOM"));
-            Expect(results.Any(), "No log entries found");
-            Expect(results.All(entry => entry.Timestamp < serverCrossDate));
-            Expect(!results.Any(entry => entry.Timestamp > serverCrossDate));
+            Assert.That(results.Any(), Is.True, "No log entries found");
+            Assert.That(results.All(entry => entry.Timestamp < serverCrossDate), Is.True);
+            Assert.That(!results.Any(entry => entry.Timestamp > serverCrossDate), Is.True);
 
             var results2 = await TestguyLogs.ScanLogsServerGroupRestrictedAsync(new DateTime(2012, 08, 01),
                 new DateTime(2012, 09, 24),
                 LogType.Skills,
                 new ServerGroup("EPIC"));
-            Expect(results.Any(), "No log entries found");
-            Expect(results2.All(entry => entry.Timestamp > serverCrossDate));
-            Expect(!results2.Any(entry => entry.Timestamp < serverCrossDate));
+            Assert.That(results.Any(), Is.True, "No log entries found");
+            Assert.That(results2.All(entry => entry.Timestamp > serverCrossDate), Is.True);
+            Assert.That(!results2.Any(entry => entry.Timestamp < serverCrossDate), Is.True);
         }
 
         [Test]
@@ -61,7 +61,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Characters.
             var results = await TestguyLogs.ScanLogsAsync(new DateTime(2012, 08, 01),
                 new DateTime(2012, 09, 24),
                 LogType.Skills);
-            Expect(results.Any(), "No log entries found");
+            Assert.That(results.Any(), Is.True, "No log entries found");
         }
     }
 }

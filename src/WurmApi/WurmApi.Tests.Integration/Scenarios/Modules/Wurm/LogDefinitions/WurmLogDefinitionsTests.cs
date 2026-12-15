@@ -1,4 +1,4 @@
-﻿using NUnit.Framework;
+using NUnit.Framework;
 
 namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogDefinitions
 {
@@ -10,14 +10,14 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogDefiniti
         public void RecognizesTypes()
         {
             var type = System.TryGetTypeFromLogFileName("_Combat.2012-08.txt");
-            Expect(type, EqualTo(LogType.Combat));
+            Assert.That(type, Is.EqualTo(LogType.Combat));
         }
 
         [Test]
         public void ReturnsUnspecifiedForUnknown()
         {
             var type = System.TryGetTypeFromLogFileName("nonsense.txt");
-            Expect(type, EqualTo(LogType.Unspecified));
+            Assert.That(type, Is.EqualTo(LogType.Unspecified));
         }
     }
 }

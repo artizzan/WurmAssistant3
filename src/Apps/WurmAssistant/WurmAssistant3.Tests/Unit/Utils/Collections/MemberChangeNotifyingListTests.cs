@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -13,7 +13,7 @@ using NUnit.Framework;
 
 namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 {
-    public class MemberChangeNotifyingListTests : AssertionHelper
+    public class MemberChangeNotifyingListTests
     {
         [Test]
         public void NotifiesOnListChange()
@@ -25,7 +25,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.List = new MemberChangeNotifyingList<Bar>();
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
         }
 
         [Test]
@@ -38,7 +38,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.List.Add(new Bar());
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
         }
 
         [Test]
@@ -51,7 +51,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
             
             fixture.Foo.List.Insert(0, new Bar());
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
         }
 
         [Test]
@@ -66,7 +66,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.List.Remove(bar);
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
         }
 
         [Test]
@@ -79,7 +79,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.List.Clear();
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
         }
 
         [Test]
@@ -93,7 +93,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.List[0] = new Bar();
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
         }
 
         [Test]
@@ -108,7 +108,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.List[0] = null;
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
         }
 
         [Test]
@@ -123,7 +123,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.List.First().Value = "changed";
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
 
         }
 
@@ -196,7 +196,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
         }
     }
 
-    public class MemberChangeNotifyingHashsetTests : AssertionHelper
+    public class MemberChangeNotifyingHashsetTests
     {
         [Test]
         public void NotifiesOnHashsetChange()
@@ -208,7 +208,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.List = new MemberChangeNotifyingHashset<Bar>();
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
         }
 
         [Test]
@@ -221,7 +221,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.List.Add(new Bar());
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
         }
 
         [Test]
@@ -236,7 +236,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.List.Remove(bar);
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
         }
 
         [Test]
@@ -249,7 +249,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.List.Clear();
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
         }
 
         [Test]
@@ -264,7 +264,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Utils.Collections
 
             fixture.Foo.List.First().Value = "changed";
 
-            Expect(notified, True);
+            Assert.That(notified, Is.True);
 
         }
 

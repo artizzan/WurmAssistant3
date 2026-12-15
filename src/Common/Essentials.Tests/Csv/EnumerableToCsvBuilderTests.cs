@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using AldursLab.Essentials.Csv;
 using AldursLab.Essentials.Tests.Properties;
 using AldursLab.Testing.Extensions;
@@ -7,7 +7,7 @@ using NUnit.Framework;
 namespace AldursLab.Essentials.Tests.Csv
 {
     [TestFixture]
-    public class EnumerableToCsvBuilderTests : AssertionHelper
+    public class EnumerableToCsvBuilderTests
     {
         [Test]
         public void Given_sample_collection_Builds_expected_output()
@@ -24,7 +24,7 @@ namespace AldursLab.Essentials.Tests.Csv
                                       .AddMapping("Data", data => data.Data);
             var csv = builder.BuildCsv().NormalizeLineEndings();
 
-            Expect(csv, EqualTo(Resources.CsvOutput1.NormalizeLineEndings()));
+            Assert.That(csv, Is.EqualTo(Resources.CsvOutput1.NormalizeLineEndings()));
         }
 
         class SampleData

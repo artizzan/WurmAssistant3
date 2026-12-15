@@ -1,11 +1,11 @@
-﻿using AldursLab.WurmApi.PersistentObjects;
+using AldursLab.WurmApi.PersistentObjects;
 using AldursLab.WurmApi.PersistentObjects.FlatFiles;
 using AldursLab.WurmApi.Tests.Integration.TempDirs;
 using NUnit.Framework;
 
 namespace AldursLab.WurmApi.Tests.Integration.Scenarios.PersistentCollections
 {
-    class TestsBase : AssertionHelper
+    class TestsBase
     {
         DirectoryHandle dir;
 

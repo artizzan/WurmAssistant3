@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using AldursLab.Essentials.Extensions.DotNet;
 using AldursLab.Testing;
@@ -6,7 +6,7 @@ using NUnit.Framework;
 
 namespace AldursLab.Essentials.Tests.Extensions.DotNet
 {
-    public class DateTimeExtensionsTests : AssertionHelper
+    public class DateTimeExtensionsTests
     {
         [Test]
         public void FormatForFileNameUniversal_ParseFromFileNameUniversal_LocalTime_DateTimeOvrl()
@@ -21,7 +21,7 @@ namespace AldursLab.Essentials.Tests.Extensions.DotNet
                 File.WriteAllText(file.FullName, "test");
                 var parsedDate = DateTimeExtensions.ParseFromFileNameUniversal(file);
 
-                Expect(parsedDate, EqualTo(dateAsOffset));
+                Assert.That(parsedDate, Is.EqualTo(dateAsOffset));
             }
         }
 
@@ -37,7 +37,7 @@ namespace AldursLab.Essentials.Tests.Extensions.DotNet
                 File.WriteAllText(file.FullName, "test");
                 var parsedDate = DateTimeExtensions.ParseFromFileNameUniversal(file);
 
-                Expect(parsedDate, EqualTo(date));
+                Assert.That(parsedDate, Is.EqualTo(date));
             }
         }
 
@@ -53,7 +53,7 @@ namespace AldursLab.Essentials.Tests.Extensions.DotNet
                 File.WriteAllText(file.FullName, "test");
                 var parsedDate = DateTimeExtensions.ParseFromFileNameUniversal(file);
 
-                Expect(parsedDate, EqualTo(date));
+                Assert.That(parsedDate, Is.EqualTo(date));
             }
         }
 
@@ -71,7 +71,7 @@ namespace AldursLab.Essentials.Tests.Extensions.DotNet
             {
                 DateTimeOffset dt = DateTimeOffset.MinValue.AddDays(1);
                 DateTimeOffset dt2 = dt.AddDaysSnapToMinMax(-2);
-                Expect(dt2, EqualTo(DateTimeOffset.MinValue));
+                Assert.That(dt2, Is.EqualTo(DateTimeOffset.MinValue));
             }
 
             [Test]
@@ -79,7 +79,7 @@ namespace AldursLab.Essentials.Tests.Extensions.DotNet
             {
                 DateTimeOffset dt = DateTimeOffset.MaxValue.AddDays(-1);
                 DateTimeOffset dt2 = dt.AddDaysSnapToMinMax(2);
-                Expect(dt2, EqualTo(DateTimeOffset.MaxValue));
+                Assert.That(dt2, Is.EqualTo(DateTimeOffset.MaxValue));
             }
 
             [Test]
@@ -87,7 +87,7 @@ namespace AldursLab.Essentials.Tests.Extensions.DotNet
             {
                 DateTimeOffset dt = DateTimeOffset.MinValue.AddDays(3);
                 DateTimeOffset dt2 = dt.AddDaysSnapToMinMax(-2);
-                Expect(dt2, EqualTo(DateTimeOffset.MinValue.AddDays(1)));
+                Assert.That(dt2, Is.EqualTo(DateTimeOffset.MinValue.AddDays(1)));
             }
         }
     }

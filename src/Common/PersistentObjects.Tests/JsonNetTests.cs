@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +8,7 @@ using NUnit.Framework;
 
 namespace AldursLab.PersistentObjects.Tests
 {
-    public class JsonNetTests : AssertionHelper
+    public class JsonNetTests
     {
         [Test]
         public void JsonObjectAttributeIsInherited()
@@ -16,7 +16,7 @@ namespace AldursLab.PersistentObjects.Tests
             var src = new DerivedSample();
             src.Data = "Data";
             var dest = Reserialize(src);
-            Expect(dest.Data, EqualTo(null));
+            Assert.That(dest.Data, Is.EqualTo(null));
         }
 
         [Test]
@@ -25,7 +25,7 @@ namespace AldursLab.PersistentObjects.Tests
             var src = new DerivedOverridingSample();
             src.Data = "Data";
             var dest = Reserialize(src);
-            Expect(dest.Data, EqualTo("Data"));
+            Assert.That(dest.Data, Is.EqualTo("Data"));
         }
 
         T Reserialize<T>(T derivedSample)

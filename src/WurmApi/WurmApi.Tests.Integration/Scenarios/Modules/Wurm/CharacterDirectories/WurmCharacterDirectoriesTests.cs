@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using AldursLab.WurmApi.Modules.Events.Internal.Messages;
 using AldursLab.WurmApi.Tests.Integration.Helpers;
 using NUnit.Framework;
@@ -17,7 +17,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.CharacterDi
         {
             var players = SetupDefaultPlayers().Select(s => s.ToUpperInvariant()).OrderBy(s => s);
             var dirnames = System.AllDirectoryNamesNormalized.OrderBy(s => s).ToArray();
-            Expect(dirnames, EqualTo(players));
+            Assert.That(dirnames, Is.EqualTo(players));
         }
 
         [Test]
@@ -27,7 +27,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.CharacterDi
 
             var realdirfullpaths = Fixture.WurmClientMock.Players.Select(player => player.PlayerDir.FullName).OrderBy(s => s).ToArray();
             var dirpaths = System.AllDirectoriesFullPaths.OrderBy(s => s).ToArray();
-            Expect(dirpaths, EqualTo(realdirfullpaths));
+            Assert.That(dirpaths, Is.EqualTo(realdirfullpaths));
         }
 
         [Test]
@@ -38,15 +38,15 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.CharacterDi
             subscriber.WaitMessages(1);
 
             // verifying event sent
-            Expect(subscriber.ReceivedMessages.Count(), GreaterThan(0));
+            Assert.That(subscriber.ReceivedMessages.Count(), Is.GreaterThan(0));
 
             // verifying data updated
             var allChars = System.GetAllCharacters().ToList();
             var allDirFullPaths = System.AllDirectoriesFullPaths.ToList();
             var allDirNames = System.AllDirectoryNamesNormalized.ToList();
-            Expect(allChars, Member(new CharacterName(batman.Name)).And.Count.EqualTo(1));
-            Expect(allDirFullPaths, Member(batman.PlayerDir.FullName).And.Count.EqualTo(1));
-            Expect(allDirNames, Member(batman.PlayerDir.Name.ToUpperInvariant()).And.Count.EqualTo(1));
+            Assert.That(allChars, Has.Member(new CharacterName(batman.Name)).And.Count.EqualTo(1));
+            Assert.That(allDirFullPaths, Has.Member(batman.PlayerDir.FullName).And.Count.EqualTo(1));
+            Assert.That(allDirNames, Has.Member(batman.PlayerDir.Name.ToUpperInvariant()).And.Count.EqualTo(1));
         }
 
         string[] SetupDefaultPlayers()
