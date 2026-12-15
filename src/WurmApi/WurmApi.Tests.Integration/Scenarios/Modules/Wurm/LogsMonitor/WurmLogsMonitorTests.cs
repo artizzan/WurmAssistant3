@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -73,7 +73,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsMonitor
                         entry =>
                             entry.Timestamp == new DateTime(2014,1,1, 0,0,13)));
 
-            Expect(unexpected, False);
+            Assert.That(unexpected, Is.False);
         }
 
         [Test]
@@ -107,7 +107,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsMonitor
                 return match1;
             });
 
-            Expect(unrelatedGuyAwaiter.Invocations.Count(), EqualTo(0));
+            Assert.That(unrelatedGuyAwaiter.Invocations.Count(), Is.EqualTo(0));
 
             System.UnsubscribePm(TestGuyCharacterName.Capitalized, "Anotherguy", anotherGuyEventHandler);
 
@@ -125,8 +125,8 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsMonitor
                     args.WurmLogEntries.Any(
                         entry =>
                             entry.Timestamp == new DateTime(2014, 1, 1, 0, 0, 13)));
-            Expect(unexpected1, False);
-            Expect(unexpected2, False);
+            Assert.That(unexpected1, Is.False);
+            Assert.That(unexpected2, Is.False);
         }
 
         [Test]

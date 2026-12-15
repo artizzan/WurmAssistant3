@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Threading;
@@ -40,14 +40,14 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.ServerHisto
             public void Gets()
             {
                 var server = System.TryGetServer(characterNameTestguy, new DateTime(2014, 12, 14, 17, 3, 0));
-                Expect(server, EqualTo(new ServerName("Exodus")));
+                Assert.That(server, Is.EqualTo(new ServerName("Exodus")));
             }
 
             [Test]
             public async Task GetsAsync()
             {
                 var server = await System.TryGetServerAsync(characterNameTestguy, new DateTime(2014, 12, 14, 17, 3, 0));
-                Expect(server, EqualTo(new ServerName("Exodus")));
+                Assert.That(server, Is.EqualTo(new ServerName("Exodus")));
             }
 
             [Test]
@@ -65,25 +65,25 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.ServerHisto
             [Test]
             public void ThrowsWhenNoData()
             {
-                Expect(System.TryGetServer(characterNameTestguy, new DateTime(2014, 12, 14, 17, 2, 0)), Null);
+                Assert.That(System.TryGetServer(characterNameTestguy, new DateTime(2014, 12, 14, 17, 2, 0)), Is.Null);
             }
 
             [Test]
             public void GetsWhenMoreData()
             {
-                Expect(System.TryGetServer(characterNameTestguytwo, new DateTime(2014, 12, 14, 17, 0, 0)), Null);
+                Assert.That(System.TryGetServer(characterNameTestguytwo, new DateTime(2014, 12, 14, 17, 0, 0)), Is.Null);
 
                 var server2 = System.TryGetServer(characterNameTestguytwo, new DateTime(2014, 12, 14, 17, 5, 0));
-                Expect(server2, EqualTo(new ServerName("Exodus")));
+                Assert.That(server2, Is.EqualTo(new ServerName("Exodus")));
 
                 var server3 = System.TryGetServer(characterNameTestguytwo, new DateTime(2014, 12, 14, 17, 9, 59));
-                Expect(server3, EqualTo(new ServerName("Chaos")));
+                Assert.That(server3, Is.EqualTo(new ServerName("Chaos")));
 
                 var currentServer1 = System.TryGetCurrentServer(characterNameTestguy);
-                Expect(currentServer1, EqualTo(new ServerName("Exodus")));
+                Assert.That(currentServer1, Is.EqualTo(new ServerName("Exodus")));
 
                 var currentServer2 = System.TryGetCurrentServer(characterNameTestguytwo);
-                Expect(currentServer2, EqualTo(new ServerName("Chaos")));
+                Assert.That(currentServer2, Is.EqualTo(new ServerName("Chaos")));
             }
 
             [Test]
@@ -95,7 +95,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.ServerHisto
 
                 // verify current
                 var nameCurrent1 = await System.TryGetCurrentServerAsync(characterNameTestguy);
-                Expect(nameCurrent1, EqualTo(new ServerName("Exodus")));
+                Assert.That(nameCurrent1, Is.EqualTo(new ServerName("Exodus")));
 
                 // add live event
                 var path = Path.Combine(
@@ -125,11 +125,11 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.ServerHisto
                 ClockScope.AdvanceTime(1);
 
                 var nameBefore = await System.TryGetServerAsync(characterNameTestguy, new DateTime(2014, 12, 15, 3, 3, 0));
-                Expect(nameBefore, EqualTo(new ServerName("Exodus")));
+                Assert.That(nameBefore, Is.EqualTo(new ServerName("Exodus")));
                 var nameAfter = await System.TryGetServerAsync(characterNameTestguy, new DateTime(2014, 12, 15, 3, 5, 0));
-                Expect(nameAfter, EqualTo(new ServerName("Abuzabi")));
+                Assert.That(nameAfter, Is.EqualTo(new ServerName("Abuzabi")));
                 var nameCurrent2 = await System.TryGetCurrentServerAsync(characterNameTestguy);
-                Expect(nameCurrent2, EqualTo(new ServerName("Abuzabi")));
+                Assert.That(nameCurrent2, Is.EqualTo(new ServerName("Abuzabi")));
             }
         }
     }

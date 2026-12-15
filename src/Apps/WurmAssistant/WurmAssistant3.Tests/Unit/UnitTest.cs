@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +8,7 @@ using Telerik.JustMock.AutoMock;
 
 namespace AldursLab.WurmAssistant3.Tests.Unit
 {
-    abstract class UnitTest<TService> : AssertionHelper where TService : class
+    abstract class UnitTest<TService> where TService : class
     {
         MockingContainer<TService> kernel;
 

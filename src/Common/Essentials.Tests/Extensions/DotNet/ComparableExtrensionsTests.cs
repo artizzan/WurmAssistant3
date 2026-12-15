@@ -1,12 +1,12 @@
-﻿using System;
+using System;
 using AldursLab.Essentials.Extensions.DotNet;
 using NUnit.Framework;
 
 namespace AldursLab.Essentials.Tests.Extensions.DotNet
 {
-    class ComparableExtrensionsTests : AssertionHelper
+    class ComparableExtrensionsTests
     {
-        public class ConstrainValueTests : AssertionHelper
+        public class ConstrainValueTests
         {
             class NumericComparableClass : IEquatable<NumericComparableClass>, IComparable<NumericComparableClass>
             {
@@ -67,7 +67,7 @@ namespace AldursLab.Essentials.Tests.Extensions.DotNet
             {
                 var value = new NumericComparableClass(1);
                 var result = value.ConstrainToRange(min, max);
-                Expect(result, EqualTo(min));
+                Assert.That(result, Is.EqualTo(min));
             }
 
             [Test]
@@ -75,7 +75,7 @@ namespace AldursLab.Essentials.Tests.Extensions.DotNet
             {
                 var value = new NumericComparableClass(10);
                 var result = value.ConstrainToRange(min, max);
-                Expect(result, EqualTo(max));
+                Assert.That(result, Is.EqualTo(max));
             }
 
             [Test]
@@ -83,7 +83,7 @@ namespace AldursLab.Essentials.Tests.Extensions.DotNet
             {
                 var value = new NumericComparableClass(5);
                 var result = value.ConstrainToRange(min, max);
-                Expect(result, EqualTo(new NumericComparableClass(5)));
+                Assert.That(result, Is.EqualTo(new NumericComparableClass(5)));
             }
 
             [Test]
@@ -91,7 +91,7 @@ namespace AldursLab.Essentials.Tests.Extensions.DotNet
             {
                 NumericComparableClass value = null;
                 var result = value.ConstrainToRange(min, max);
-                Expect(result, EqualTo(min));
+                Assert.That(result, Is.EqualTo(min));
             }
 
             [Test]

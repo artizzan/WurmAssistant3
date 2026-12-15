@@ -22,8 +22,8 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.PersistentCollections.Te
                 var lib = CreateLibrary();
                 var persistent = lib.DefaultCollection.GetObject<Dto>("id");
                 var obj = new PersistentDataWithMigration(persistent);
-                Expect(obj.Data, EqualTo(TestValues.ValueAfterMigration));
-                Expect(persistent.Entity.Version, EqualTo(1));
+                Assert.That(obj.Data, Is.EqualTo(TestValues.ValueAfterMigration));
+                Assert.That(persistent.Entity.Version, Is.EqualTo(1));
             }
         }
 
@@ -43,8 +43,8 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.PersistentCollections.Te
                 var lib = CreateLibrary();
                 var persistent = lib.DefaultCollection.GetObject<Dto>("id");
                 var obj = new PersistentDataWithMigrationNoFilter(persistent);
-                Expect(obj.Data, EqualTo(TestValues.ValueAfterMigration));
-                Expect(persistent.Entity.Version, EqualTo(1));
+                Assert.That(obj.Data, Is.EqualTo(TestValues.ValueAfterMigration));
+                Assert.That(persistent.Entity.Version, Is.EqualTo(1));
             }
         }
 
@@ -69,8 +69,8 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.PersistentCollections.Te
                 var lib = CreateLibrary();
                 var persistent = lib.DefaultCollection.GetObject<Dto>("id");
                 var obj = new PersistentDataWithMigration(persistent);
-                Expect(obj.Data, EqualTo(TestValues.Value));
-                Expect(persistent.Entity.Version, EqualTo(currentObjVersion));
+                Assert.That(obj.Data, Is.EqualTo(TestValues.Value));
+                Assert.That(persistent.Entity.Version, Is.EqualTo(currentObjVersion));
             }
         }
     }

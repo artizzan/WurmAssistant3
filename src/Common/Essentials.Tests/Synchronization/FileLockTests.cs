@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.IO;
 using System.Threading;
@@ -8,7 +8,7 @@ using NUnit.Framework;
 
 namespace AldursLab.Essentials.Tests.Synchronization
 {
-    class FileLockTests : AssertionHelper
+    class FileLockTests
     {
         protected DirectoryHandle TempDir;
         WeakReference<FileLock> fileLockWeakRef;
@@ -139,7 +139,7 @@ namespace AldursLab.Essentials.Tests.Synchronization
 
         void AssertNoFile(string lockFilePath)
         {
-            Expect(!File.Exists(lockFilePath));
+            Assert.That(!File.Exists(lockFilePath), Is.True);
         }
 
         protected static void AssertHasProcessInfo(string lockFilePath)

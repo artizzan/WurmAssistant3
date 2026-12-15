@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,7 +9,7 @@ using NUnit.Framework;
 
 namespace AldursLab.WurmAssistant3.Tests.Unit.Areas.LogSearcher
 {
-    class WurmSeasonDefinitionTests : AssertionHelper
+    class WurmSeasonDefinitionTests
     {
         [Test]
         public void WhenSameYear_LengthCorrect()
@@ -20,7 +20,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Areas.LogSearcher
                 DayEnd = 15
             };
 
-            Expect(def.Length, EqualTo(10));
+            Assert.That(def.Length, Is.EqualTo(10));
         }
 
         [Test]
@@ -32,7 +32,7 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Areas.LogSearcher
                 DayEnd = 50
             };
 
-            Expect(def.Length, EqualTo(WurmCalendar.DaysInYear - 250 + 50));
+            Assert.That(def.Length, Is.EqualTo(WurmCalendar.DaysInYear - 250 + 50));
         }
     }
 }

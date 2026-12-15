@@ -34,11 +34,11 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.PersistentCollections.Te
             }));
             var obj = lib.DefaultCollection.GetObject<DtoWithDefaults>(ObjectId);
 
-            Expect(obj.Entity.Data, EqualTo(TestValues.Default));
-            Expect(rawData, EqualTo(newContent));
+            Assert.That(obj.Entity.Data, Is.EqualTo(TestValues.Default));
+            Assert.That(rawData, Is.EqualTo(newContent));
             var singleErrorDetails = details.FirstOrDefault();
-            Expect(singleErrorDetails, TypeOf<DeserializationErrorDetails>());
-            Expect(singleErrorDetails.DeserializationErrorKind, EqualTo(DeserializationErrorKind.DeserializationImpossible));
+            Assert.That(singleErrorDetails, Is.TypeOf<DeserializationErrorDetails>());
+            Assert.That(singleErrorDetails.DeserializationErrorKind, Is.EqualTo(DeserializationErrorKind.DeserializationImpossible));
         }
 
         /// <summary>
@@ -66,11 +66,11 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.PersistentCollections.Te
             var obj = lib.DefaultCollection.GetObject<DtoWithDefaults>(ObjectId);
 
             var singleErrorDetails = details.FirstOrDefault();
-            Expect(singleErrorDetails, TypeOf<DeserializationErrorDetails>());
-            Expect(singleErrorDetails.DeserializationErrorKind, EqualTo(DeserializationErrorKind.DeserializationImpossible));
+            Assert.That(singleErrorDetails, Is.TypeOf<DeserializationErrorDetails>());
+            Assert.That(singleErrorDetails.DeserializationErrorKind, Is.EqualTo(DeserializationErrorKind.DeserializationImpossible));
 
             // After retrying, value should be as saved previously
-            Expect(obj.Entity.Data, EqualTo(SomeValue));
+            Assert.That(obj.Entity.Data, Is.EqualTo(SomeValue));
         }
 
         /// <summary>
@@ -114,11 +114,11 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.PersistentCollections.Te
             var obj = lib.DefaultCollection.GetObject<DtoWithDefaults>(ObjectId);
 
             var singleErrorDetails = details.FirstOrDefault();
-            Expect(singleErrorDetails, TypeOf<DeserializationErrorDetails>());
-            Expect(singleErrorDetails.DeserializationErrorKind, EqualTo(DeserializationErrorKind.DeserializationOfSomeMembersFailed));
+            Assert.That(singleErrorDetails, Is.TypeOf<DeserializationErrorDetails>());
+            Assert.That(singleErrorDetails.DeserializationErrorKind, Is.EqualTo(DeserializationErrorKind.DeserializationOfSomeMembersFailed));
 
-            Expect(obj.Entity.Data, EqualTo(SomeValue));
-            Expect(obj.Entity.NumericValue, EqualTo(default(int)));
+            Assert.That(obj.Entity.Data, Is.EqualTo(SomeValue));
+            Assert.That(obj.Entity.NumericValue, Is.EqualTo(default(int)));
         }
 
         void CreateObject()

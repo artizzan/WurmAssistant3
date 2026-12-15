@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -35,28 +35,28 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Areas.Persistence
         public void GetsGeneric()
         {
             var obj = Service.Get<Sample>(PersistentObjectId);
-            Expect(obj, EqualTo(sample));
+            Assert.That(obj, Is.EqualTo(sample));
         }
 
         [Test]
         public void GetsNonGeneric()
         {
             var obj = Service.Get(PersistentObjectId, typeof(Sample));
-            Expect(obj, EqualTo(sample));
+            Assert.That(obj, Is.EqualTo(sample));
         }
 
         [Test]
         public void GetsDefaultGeneric()
         {
             var obj = Service.GetDefault<Sample>();
-            Expect(obj, EqualTo(defaultSample));
+            Assert.That(obj, Is.EqualTo(defaultSample));
         }
 
         [Test]
         public void GetsDefaultNonGeneric()
         {
             var obj = Service.GetDefault(typeof(Sample));
-            Expect(obj, EqualTo(defaultSample));
+            Assert.That(obj, Is.EqualTo(defaultSample));
         }
 
         [Test]

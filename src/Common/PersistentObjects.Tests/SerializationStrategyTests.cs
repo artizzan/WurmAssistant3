@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,7 +11,7 @@ using NUnit.Framework;
 
 namespace AldursLab.PersistentObjects.Tests
 {
-    class SerializationStrategyTests : AssertionHelper
+    class SerializationStrategyTests
     {
         readonly JsonSerializationStrategy strategy = new JsonSerializationStrategy();
 
@@ -59,8 +59,8 @@ namespace AldursLab.PersistentObjects.Tests
             {
                 T1 t1 = new T1();
                 strategy.PopulateFromSerialized(t1, s);
-                Expect(t1.D1, EqualTo("123"));
-                Expect(t1.D2, False);
+                Assert.That(t1.D1, Is.EqualTo("123"));
+                Assert.That(t1.D2, Is.False);
             }
         }
 
@@ -80,8 +80,8 @@ namespace AldursLab.PersistentObjects.Tests
                 {
                     T1 t1 = new T1();
                     strategy.PopulateFromSerialized(t1, s);
-                    Expect(t1.D1, Null);
-                    Expect(t1.D2, False);
+                    Assert.That(t1.D1, Is.Null);
+                    Assert.That(t1.D2, Is.False);
                 }
             }
 

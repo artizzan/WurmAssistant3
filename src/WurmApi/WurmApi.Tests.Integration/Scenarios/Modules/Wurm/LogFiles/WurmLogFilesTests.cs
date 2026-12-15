@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -44,7 +44,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogFiles
                 public void GetsCorrectNumberOfFiles()
                 {
                     var logFiles = TestGuyLogFiles.GetLogFiles(DateTime.MinValue, DateTime.MaxValue, LogType.Combat).ToList();
-                    Expect(logFiles.Count, EqualTo(5));
+                    Assert.That(logFiles.Count, Is.EqualTo(5));
                 }
 
                 [Test]
@@ -52,43 +52,43 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogFiles
                 {
                     var logFiles = TestGuyLogFiles.GetLogFiles(DateTime.MinValue, DateTime.MaxValue, LogType.Combat).ToList();
                     var resortedLogFiles = logFiles.OrderBy(info => info.LogFileDate.DateTime).ToList();
-                    Expect(resortedLogFiles, EqualTo(logFiles));
+                    Assert.That(resortedLogFiles, Is.EqualTo(logFiles));
                 }
 
                 [Test]
                 public void RespectsRange()
                 {
                     var logFiles = TestGuyLogFiles.GetLogFiles(new DateTime(2012, 01, 04), new DateTime(2012, 02, 01), LogType.Combat).ToList();
-                    Expect(logFiles.Count, EqualTo(3));
+                    Assert.That(logFiles.Count, Is.EqualTo(3));
                 }
 
                 [Test]
                 public void RespectsLogType()
                 {
                     var logFiles = TestGuyLogFiles.GetLogFiles(DateTime.MinValue, DateTime.MaxValue, LogType.Event).ToList();
-                    Expect(logFiles.Any(), True);
+                    Assert.That(logFiles.Any(), Is.True);
                 }
 
                 [Test]
                 public void RetrievesPmLogs()
                 {
                     var logFiles = TestGuyLogFiles.GetLogFiles(DateTime.MinValue, DateTime.MaxValue, LogType.Pm).ToList();
-                    Expect(logFiles.Any(), True);
+                    Assert.That(logFiles.Any(), Is.True);
                 }
 
                 [Test]
                 public void GetsOldestDate()
                 {
                     var oldestDate = TestGuyLogFiles.OldestLogFileDate;
-                    Expect(oldestDate, EqualTo(new DateTime(2012, 1, 1)));
+                    Assert.That(oldestDate, Is.EqualTo(new DateTime(2012, 1, 1)));
                 }
 
                 [Test]
                 public void ReadsPmRecipient()
                 {
                     var logFiles = TestGuyLogFiles.GetLogFiles(DateTime.MinValue, DateTime.MaxValue, LogType.Pm).ToList();
-                    Expect(logFiles.Any(info => info.PmRecipientNormalized == "EVE"));
-                    Expect(logFiles.Any(info => info.PmRecipientNormalized == "JOHN"));
+                    Assert.That(logFiles.Any(info => info.PmRecipientNormalized == "EVE"), Is.True);
+                    Assert.That(logFiles.Any(info => info.PmRecipientNormalized == "JOHN"), Is.True);
                 }
             }
 
@@ -98,7 +98,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogFiles
                 public void GetsCorrectNumberOfFiles()
                 {
                     var logFiles = TestGuyLogFiles.GetLogFiles(DateTime.MinValue, DateTime.MaxValue).ToList();
-                    Expect(logFiles.Count, EqualTo(TotalFileCount));
+                    Assert.That(logFiles.Count, Is.EqualTo(TotalFileCount));
                 }
 
                 [Test]
@@ -106,7 +106,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogFiles
                 {
                     var logFiles = TestGuyLogFiles.GetLogFiles(DateTime.MinValue, DateTime.MaxValue).ToList();
                     var resortedLogFiles = logFiles.OrderBy(info => info.LogFileDate.DateTime).ToList();
-                    Expect(resortedLogFiles, EqualTo(logFiles));
+                    Assert.That(resortedLogFiles, Is.EqualTo(logFiles));
                 }
             }
 
@@ -120,7 +120,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogFiles
                             DateTime.MinValue,
                             DateTime.MaxValue,
                             new CharacterName("John")).ToList();
-                    Expect(logFiles.Count, EqualTo(2));
+                    Assert.That(logFiles.Count, Is.EqualTo(2));
                 }
 
                 [Test]
@@ -132,7 +132,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogFiles
                             DateTime.MaxValue,
                             new CharacterName("John")).ToList();
                     var resortedLogFiles = logFiles.OrderBy(info => info.LogFileDate.DateTime).ToList();
-                    Expect(resortedLogFiles, EqualTo(logFiles));
+                    Assert.That(resortedLogFiles, Is.EqualTo(logFiles));
                 }
 
                 [Test]
@@ -143,7 +143,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogFiles
                             DateTime.MinValue,
                             DateTime.MaxValue,
                             new CharacterName("Idonotexist")).ToList();
-                    Expect(logFiles.Count, EqualTo(0));
+                    Assert.That(logFiles.Count, Is.EqualTo(0));
                 }
             }
 
@@ -162,7 +162,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogFiles
                 [Test]
                 public void NotifiesWhenAdded()
                 {
-                    Expect(subscriber.ReceivedMessages.Count(), EqualTo(0));
+                    Assert.That(subscriber.ReceivedMessages.Count(), Is.EqualTo(0));
                     using (File.Create(Path.Combine(TestGuyDirectoryInfo.FullName, "logs", "_Event.2012-04.txt"))) { }
                     subscriber.WaitMessages(1, characterIsMatch);
                 }
@@ -170,7 +170,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogFiles
                 [Test]
                 public void NotifiesWhenRemoved()
                 {
-                    Expect(subscriber.ReceivedMessages.Count(), EqualTo(0));
+                    Assert.That(subscriber.ReceivedMessages.Count(), Is.EqualTo(0));
                     File.Delete(Path.Combine(TestGuyDirectoryInfo.FullName, "logs", "_Event.2012-03.txt"));
 
                     subscriber.WaitMessages(1, characterIsMatch);
@@ -192,9 +192,9 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogFiles
             public void GetsManagers()
             {
                 var manager = System.GetForCharacter(new CharacterName("Testguy"));
-                Expect(manager, EqualTo(TestGuyLogFiles));
+                Assert.That(manager, Is.EqualTo(TestGuyLogFiles));
                 var manager2 = System.GetForCharacter(new CharacterName("Anotherguy"));
-                Expect(manager2, !Null);
+                Assert.That(manager2, Is.Not.Null);
                 Assert.Throws<DataNotFoundException>(() => System.GetForCharacter(new CharacterName("Idonotexist")));
             }
 
@@ -219,7 +219,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogFiles
                 });
                 
                 var files = manager.GetLogFiles(DateTime.MinValue, DateTime.MaxValue);
-                Expect(files.Count(), EqualTo(0));
+                Assert.That(files.Count(), Is.EqualTo(0));
             }
 
             private void CreateNewCharacterEmptyDir(string characterName)
@@ -243,7 +243,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogFiles
             {
                 var manager = System.GetForCharacter(TestGuyCharacterName);
                 var results = manager.GetLogFiles(DateTime.MinValue,DateTime.MaxValue,LogType.Event);
-                Expect(results.Count(), EqualTo(4));
+                Assert.That(results.Count(), Is.EqualTo(4));
             }
 
             [Test]
@@ -251,7 +251,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogFiles
             {
                 var newCharacterName = new CharacterName("Figurant");
 
-                Expect(subscriber.ReceivedMessages.Count(m => m.CharacterName == newCharacterName), EqualTo(0));
+                Assert.That(subscriber.ReceivedMessages.Count(m => m.CharacterName == newCharacterName), Is.EqualTo(0));
 
                 CreateNewCharacterDirWithALog("Figurant", "_Event.2012-07.txt");
 
@@ -272,7 +272,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogFiles
 
                 subscriber.WaitMessages(1, m => m.CharacterName == newCharacterName);
                 var results = manager.GetLogFiles(DateTime.MinValue, DateTime.MaxValue, LogType.Event);
-                Expect(results.Count(), EqualTo(1));
+                Assert.That(results.Count(), Is.EqualTo(1));
             }
 
             [Test]

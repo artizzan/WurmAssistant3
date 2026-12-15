@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using AldursLab.Essentials.Configs;
@@ -7,7 +7,7 @@ using NUnit.Framework;
 
 namespace AldursLab.Essentials.Tests.Configs
 {
-    class FileSimpleConfigTests : AssertionHelper
+    class FileSimpleConfigTests
     {
         const string SampleConfig =
 @"#this is a comment, below is empty line
@@ -71,32 +71,32 @@ key to be overriden = overriden value
         public void GetValue()
         {
             SetupWithOverrides();
-            Expect(config.GetValue("key"), EqualTo("value"));
-            Expect(config.GetValue("key2"), EqualTo("value2"));
-            Expect(config.GetValue("key3"), EqualTo("value3"));
-            Expect(config.GetValue("complex key"), EqualTo("complex value"));
-            Expect(config.GetValue("case insensitive key"), EqualTo("Case Sensitive Value"));
-            Expect(config.GetValue("key to be overriden"), EqualTo("overriden value"));
+            Assert.That(config.GetValue("key"), Is.EqualTo("value"));
+            Assert.That(config.GetValue("key2"), Is.EqualTo("value2"));
+            Assert.That(config.GetValue("key3"), Is.EqualTo("value3"));
+            Assert.That(config.GetValue("complex key"), Is.EqualTo("complex value"));
+            Assert.That(config.GetValue("case insensitive key"), Is.EqualTo("Case Sensitive Value"));
+            Assert.That(config.GetValue("key to be overriden"), Is.EqualTo("overriden value"));
         }
 
         [Test]
         public void GetValue_WithoutOverrides()
         {
             SetupWithoutOverrides();
-            Expect(config.GetValue("key to be overriden"), EqualTo("original value"));
+            Assert.That(config.GetValue("key to be overriden"), Is.EqualTo("original value"));
         }
 
         [Test]
         public void HasValue()
         {
             SetupWithOverrides();
-            Expect(config.HasValue("key"));
-            Expect(config.HasValue("key2"));
-            Expect(config.HasValue("key3"));
-            Expect(config.HasValue("complex key"));
-            Expect(config.HasValue("case insensitive key"));
-            Expect(config.HasValue("key to be overriden"));
-            Expect(!config.HasValue("i do not exist in config"));
+            Assert.That(config.HasValue("key"), Is.True);
+            Assert.That(config.HasValue("key2"), Is.True);
+            Assert.That(config.HasValue("key3"), Is.True);
+            Assert.That(config.HasValue("complex key"), Is.True);
+            Assert.That(config.HasValue("case insensitive key"), Is.True);
+            Assert.That(config.HasValue("key to be overriden"), Is.True);
+            Assert.That(!config.HasValue("i do not exist in config"), Is.True);
         }
 
         [Test]
@@ -128,8 +128,8 @@ key to be overriden = overriden value
                     File.WriteAllText(localCfgPath, SampleConfig);
                     File.WriteAllText(localCfgUsrPath, OverrideConfig);
                     FileSimpleConfig localConfig = new FileSimpleConfig(localCfgPath, localCfgUsrPath);
-                    Expect(localConfig.HasValue("key to be overriden"));
-                    Expect(localConfig.GetValue("key to be overriden"), EqualTo("overriden value"));
+                    Assert.That(localConfig.HasValue("key to be overriden"), Is.True);
+                    Assert.That(localConfig.GetValue("key to be overriden"), Is.EqualTo("overriden value"));
                 }
             }
         }

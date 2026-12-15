@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Threading;
 using System.Threading.Tasks;
@@ -8,14 +8,14 @@ using NUnit.Framework;
 namespace AldursLab.Essentials.Tests.Singletons
 {
     [TestFixture]
-    public class SingletonTests : AssertionHelper
+    public class SingletonTests
     {
         [Test]
         public void CreatesOnlySingleSingleton()
         {
             var system = TestfulSingleton1.Instance;
             var secondsystem = TestfulSingleton1.Instance;
-            Expect(ReferenceEquals(system, secondsystem));
+            Assert.That(ReferenceEquals(system, secondsystem), Is.True);
         }
 
         [Test]
@@ -26,7 +26,7 @@ namespace AldursLab.Essentials.Tests.Singletons
 
             var system = TestfulSingleton2.Instance;
 
-            Expect(provider.AccessCount, EqualTo(1));
+            Assert.That(provider.AccessCount, Is.EqualTo(1));
         }
 
         class CustomInstanceProvider2 : ISingletonInstanceProvider<TestfulSingleton2>
@@ -84,7 +84,7 @@ namespace AldursLab.Essentials.Tests.Singletons
             {
                 if (lastSingleton != null)
                 {
-                    Expect(ReferenceEquals(lastSingleton, s));
+                    Assert.That(ReferenceEquals(lastSingleton, s), Is.True);
                 }
                 lastSingleton = s;
             }
