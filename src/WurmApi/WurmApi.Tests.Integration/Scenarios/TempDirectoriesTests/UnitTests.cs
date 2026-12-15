@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Linq;
 using AldursLab.WurmApi.Tests.Integration.TempDirs;
 using NUnit.Framework;
@@ -6,7 +6,7 @@ using NUnit.Framework;
 namespace AldursLab.WurmApi.Tests.Integration.Scenarios.TempDirectoriesTests
 {
     [TestFixture]
-    public class UnitTests : AssertionHelper
+    public class UnitTests
     {
         static readonly string LocalTestResourcePath = Path.Combine("Scenarios", "TempDirectoriesTests");
 
@@ -17,9 +17,9 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.TempDirectoriesTests
             using (
                  dirhandle = TempDirectoriesFactory.CreateEmpty())
             {
-                Expect(dirhandle.Exists, "Directory not created");
+                Assert.That(dirhandle.Exists, Is.True, "Directory not created");
             }
-            Expect(!dirhandle.Exists, "Directory not deleted");
+            Assert.That(!dirhandle.Exists, Is.True, "Directory not deleted");
         }
 
         [Test]
@@ -30,10 +30,10 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.TempDirectoriesTests
                 dirhandle =
                     TempDirectoriesFactory.CreateByCopy(Path.Combine(LocalTestResourcePath, "SampleSourceDir")))
             {
-                Expect(dirhandle.Exists, "Directory not created");
-                Expect(dirhandle.GetFiles().Count(), GreaterThan(0), "No files in temp directory");
+                Assert.That(dirhandle.Exists, Is.True, "Directory not created");
+                Assert.That(dirhandle.GetFiles().Count(), Is.GreaterThan(0), "No files in temp directory");
             }
-            Expect(!dirhandle.Exists, "Directory not deleted");
+            Assert.That(!dirhandle.Exists, Is.True, "Directory not deleted");
         }
 
         [Test]
@@ -45,10 +45,10 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.TempDirectoriesTests
                     TempDirectoriesFactory.CreateByCopy(Path.Combine(TestContext.CurrentContext.TestDirectory,
                         LocalTestResourcePath, "SampleSourceDir")))
             {
-                Expect(dirhandle.Exists, "Directory not created");
-                Expect(dirhandle.GetFiles().Count(), GreaterThan(0), "No files in temp directory");
+                Assert.That(dirhandle.Exists, Is.True, "Directory not created");
+                Assert.That(dirhandle.GetFiles().Count(), Is.GreaterThan(0), "No files in temp directory");
             }
-            Expect(!dirhandle.Exists, "Directory not deleted");
+            Assert.That(!dirhandle.Exists, Is.True, "Directory not deleted");
         }
 
         [Test]
@@ -60,10 +60,10 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.TempDirectoriesTests
                     TempDirectoriesFactory.CreateByUnzippingFile(Path.Combine(LocalTestResourcePath,
                         "SampleZippedDir.7z")))
             {
-                Expect(dirhandle.Exists, "Directory not created");
-                Expect(dirhandle.GetFiles().Count(), GreaterThan(0), "No files in temp directory");
+                Assert.That(dirhandle.Exists, Is.True, "Directory not created");
+                Assert.That(dirhandle.GetFiles().Count(), Is.GreaterThan(0), "No files in temp directory");
             }
-            Expect(!dirhandle.Exists, "Directory not deleted");
+            Assert.That(!dirhandle.Exists, Is.True, "Directory not deleted");
         }
 
         [Test]
@@ -75,10 +75,10 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.TempDirectoriesTests
                     TempDirectoriesFactory.CreateByUnzippingFile(Path.Combine(TestContext.CurrentContext.TestDirectory,
                         LocalTestResourcePath, "SampleZippedDir.7z")))
             {
-                Expect(dirhandle.Exists, "Directory not created");
-                Expect(dirhandle.GetFiles().Count(), GreaterThan(0), "No files in temp directory");
+                Assert.That(dirhandle.Exists, Is.True, "Directory not created");
+                Assert.That(dirhandle.GetFiles().Count(), Is.GreaterThan(0), "No files in temp directory");
             }
-            Expect(!dirhandle.Exists, "Directory not deleted");
+            Assert.That(!dirhandle.Exists, Is.True, "Directory not deleted");
         }
     }
 }

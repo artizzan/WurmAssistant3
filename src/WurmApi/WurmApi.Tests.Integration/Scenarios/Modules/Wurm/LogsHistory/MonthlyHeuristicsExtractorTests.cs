@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -80,10 +80,10 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsHistory
 
                 HeuristicsExtractionResult result = extractor.ExtractDayToPositionMap();
 
-                Expect(result.Heuristics.Count, EqualTo(31));
-                Expect(result.Heuristics.Keys.Min(), EqualTo(1));
-                Expect(result.Heuristics.Keys.Max(), EqualTo(31));
-                Expect(result.LogDate, EqualTo(new DateTime(2013, 3, 1, 0, 0, 0)));
+                Assert.That(result.Heuristics.Count, Is.EqualTo(31));
+                Assert.That(result.Heuristics.Keys.Min(), Is.EqualTo(1));
+                Assert.That(result.Heuristics.Keys.Max(), Is.EqualTo(31));
+                Assert.That(result.LogDate, Is.EqualTo(new DateTime(2013, 3, 1, 0, 0, 0)));
 
                 AssertData(result, 1, 0, 0);
                 AssertData(result, 2, 0, 0);
@@ -108,10 +108,10 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsHistory
 
                 HeuristicsExtractionResult result = extractor.ExtractDayToPositionMap();
 
-                Expect(result.Heuristics.Count, EqualTo(15));
-                Expect(result.Heuristics.Keys.Min(), EqualTo(1));
-                Expect(result.Heuristics.Keys.Max(), EqualTo(15));
-                Expect(result.LogDate, EqualTo(new DateTime(2013, 3, 1, 0, 0, 0)));
+                Assert.That(result.Heuristics.Count, Is.EqualTo(15));
+                Assert.That(result.Heuristics.Keys.Min(), Is.EqualTo(1));
+                Assert.That(result.Heuristics.Keys.Max(), Is.EqualTo(15));
+                Assert.That(result.LogDate, Is.EqualTo(new DateTime(2013, 3, 1, 0, 0, 0)));
 
                 AssertData(result, 1, 0, 0);
                 AssertData(result, 2, 0, 0);
@@ -203,9 +203,9 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsHistory
             // file positions are supported only on Windows
             if (targetPlatform == Platform.Windows)
             {
-                Expect(result.Heuristics[day].FilePositionInBytes, EqualTo(filePosition));
+                Assert.That(result.Heuristics[day].FilePositionInBytes, Is.EqualTo(filePosition));
             }
-            Expect(result.Heuristics[day].LinesCount, EqualTo(linesCount));
+            Assert.That(result.Heuristics[day].LinesCount, Is.EqualTo(linesCount));
         }
 
         private void AssertData(
@@ -213,7 +213,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsHistory
             int day,
             int linesCount)
         {
-            Expect(result.Heuristics[day].LinesCount, EqualTo(linesCount));
+            Assert.That(result.Heuristics[day].LinesCount, Is.EqualTo(linesCount));
         }
     }
 }

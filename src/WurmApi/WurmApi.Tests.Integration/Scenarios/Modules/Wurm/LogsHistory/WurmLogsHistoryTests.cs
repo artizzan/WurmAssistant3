@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -37,7 +37,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsHistory
                 CharacterName = "Testguy",
                 LogType = LogType.Skills
             });
-            Expect(results.Any(), True);
+            Assert.That(results.Any(), Is.True);
         }
 
         [Test]
@@ -52,7 +52,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsHistory
                 LogType = LogType.Skills,
                 ScanResultOrdering = ordering
             });
-            Expect(results.Count, EqualTo(62));
+            Assert.That(results.Count, Is.EqualTo(62));
 
             LogEntry alphaBoundary;
             LogEntry betaBoundary;
@@ -67,10 +67,10 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsHistory
                 betaBoundary = results.First();
             }
 
-            Expect(betaBoundary.Timestamp, EqualTo(new DateTime(2012, 8, 27, 1, 17, 51)));
-            Expect(betaBoundary.Content, EqualTo("Paving increased  to 19"));
-            Expect(alphaBoundary.Timestamp, EqualTo(new DateTime(2012, 8, 18, 17, 28, 19)));
-            Expect(alphaBoundary.Content, EqualTo("First aid increased by 0,0124 to 23,392"));
+            Assert.That(betaBoundary.Timestamp, Is.EqualTo(new DateTime(2012, 8, 27, 1, 17, 51)));
+            Assert.That(betaBoundary.Content, Is.EqualTo("Paving increased  to 19"));
+            Assert.That(alphaBoundary.Timestamp, Is.EqualTo(new DateTime(2012, 8, 18, 17, 28, 19)));
+            Assert.That(alphaBoundary.Content, Is.EqualTo("First aid increased by 0,0124 to 23,392"));
         }
 
         [Test]
@@ -84,7 +84,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsHistory
                 LogType = LogType.Skills,
                 ScanResultOrdering = ordering
             });
-            Expect(results.Count, EqualTo(8));
+            Assert.That(results.Count, Is.EqualTo(8));
 
             LogEntry alphaBoundary;
             LogEntry betaBoundary;
@@ -99,10 +99,10 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsHistory
                 betaBoundary = results.First();
             }
 
-            Expect(betaBoundary.Timestamp, EqualTo(new DateTime(2012, 8, 19, 23, 53, 27)));
-            Expect(betaBoundary.Content, EqualTo("Mind increased  to 27"));
-            Expect(alphaBoundary.Timestamp, EqualTo(new DateTime(2012, 8, 19, 0, 9, 44)));
-            Expect(alphaBoundary.Content, EqualTo("Miscellaneous items increased by 0,0105 to 52,467"));
+            Assert.That(betaBoundary.Timestamp, Is.EqualTo(new DateTime(2012, 8, 19, 23, 53, 27)));
+            Assert.That(betaBoundary.Content, Is.EqualTo("Mind increased  to 27"));
+            Assert.That(alphaBoundary.Timestamp, Is.EqualTo(new DateTime(2012, 8, 19, 0, 9, 44)));
+            Assert.That(alphaBoundary.Content, Is.EqualTo("Miscellaneous items increased by 0,0105 to 52,467"));
         }
 
         [Test]
@@ -116,7 +116,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsHistory
                 LogType = LogType.Skills,
                 ScanResultOrdering = ordering
             });
-            Expect(results.Count, EqualTo(18));
+            Assert.That(results.Count, Is.EqualTo(18));
 
             LogEntry alphaBoundary;
             LogEntry betaBoundary;
@@ -131,10 +131,10 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsHistory
                 betaBoundary = results.First();
             }
 
-            Expect(betaBoundary.Timestamp, EqualTo(new DateTime(2012, 9, 22, 22, 51, 57)));
-            Expect(betaBoundary.Content, EqualTo("Healing increased by 0,104 to 12,295"));
-            Expect(alphaBoundary.Timestamp, EqualTo(new DateTime(2012, 9, 22, 19, 05, 44)));
-            Expect(alphaBoundary.Content, EqualTo("Mining increased by 0,104 to 47,472"));
+            Assert.That(betaBoundary.Timestamp, Is.EqualTo(new DateTime(2012, 9, 22, 22, 51, 57)));
+            Assert.That(betaBoundary.Content, Is.EqualTo("Healing increased by 0,104 to 12,295"));
+            Assert.That(alphaBoundary.Timestamp, Is.EqualTo(new DateTime(2012, 9, 22, 19, 05, 44)));
+            Assert.That(alphaBoundary.Content, Is.EqualTo("Mining increased by 0,104 to 47,472"));
         }
 
         [Test]
@@ -148,7 +148,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsHistory
                 LogType = LogType.Skills,
                 ScanResultOrdering = ordering
             });
-            Expect(results.Count, EqualTo(62 + 57 + 18 + 9 + 142));
+            Assert.That(results.Count, Is.EqualTo(62 + 57 + 18 + 9 + 142));
 
             LogEntry alphaBoundary;
             LogEntry betaBoundary;
@@ -163,10 +163,10 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsHistory
                 betaBoundary = results.First();
             }
 
-            Expect(betaBoundary.Timestamp, EqualTo(new DateTime(2012, 9, 23, 23, 37, 13)));
-            Expect(betaBoundary.Content, EqualTo("Gardening increased by 0,106 to 26,977"));
-            Expect(alphaBoundary.Timestamp, EqualTo(new DateTime(2012, 8, 18, 17, 28, 19)));
-            Expect(alphaBoundary.Content, EqualTo("First aid increased by 0,0124 to 23,392"));
+            Assert.That(betaBoundary.Timestamp, Is.EqualTo(new DateTime(2012, 9, 23, 23, 37, 13)));
+            Assert.That(betaBoundary.Content, Is.EqualTo("Gardening increased by 0,106 to 26,977"));
+            Assert.That(alphaBoundary.Timestamp, Is.EqualTo(new DateTime(2012, 8, 18, 17, 28, 19)));
+            Assert.That(alphaBoundary.Content, Is.EqualTo("First aid increased by 0,0124 to 23,392"));
         }
 
         [Test]
@@ -188,7 +188,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsHistory
             }
             catch (Exception exception)
             {
-                Expect(exception, TypeOf<OperationCanceledException>());
+                Assert.That(exception, Is.TypeOf<OperationCanceledException>());
             }
         }
 
@@ -202,7 +202,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsHistory
                 CharacterName = "Testguy",
                 LogType = LogType.Skills
             });
-            Expect(results.Any(), True);
+            Assert.That(results.Any(), Is.True);
         }
 
         [Test]
@@ -224,7 +224,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogsHistory
             }
             catch (Exception exception)
             {
-                Expect(exception, TypeOf<OperationCanceledException>());
+                Assert.That(exception, Is.TypeOf<OperationCanceledException>());
             }
         }
     }

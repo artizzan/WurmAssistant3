@@ -11,7 +11,7 @@ using Telerik.JustMock;
 
 namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Events
 {
-    public class InternalEventInvokerTests : AssertionHelper
+    public class InternalEventInvokerTests
     {
         readonly IWurmApiLogger logger = Mock.Create<IWurmApiLogger>().RedirectToTraceOut();
         InternalEventInvoker invoker;
@@ -42,7 +42,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Events
         {
             var handle = invoker.Create(messageFactory, TimeSpan.Zero);
             
-            Expect(receiver.ReceivedMessages.Count(), EqualTo(0));
+            Assert.That(receiver.ReceivedMessages.Count(), Is.EqualTo(0));
 
             invoker.Trigger(handle);
 
@@ -53,14 +53,14 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Events
         public void RespectsEventDelay()
         {
             var handle = invoker.Create(messageFactory, TimeSpan.FromMilliseconds(1000));
-            Expect(receiver.ReceivedMessages.Count(), EqualTo(0));
+            Assert.That(receiver.ReceivedMessages.Count(), Is.EqualTo(0));
 
             invoker.Trigger(handle);
             receiver.WaitMessages(1);
 
             invoker.Trigger(handle);
             Thread.Sleep(10);
-            Expect(receiver.ReceivedMessages.Count(), EqualTo(1));
+            Assert.That(receiver.ReceivedMessages.Count(), Is.EqualTo(1));
 
             receiver.WaitMessages(2);
         }
@@ -69,7 +69,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Events
         public void BundlesMultipleSignals()
         {
             var handle = invoker.Create(messageFactory, TimeSpan.FromMilliseconds(1000));
-            Expect(receiver.ReceivedMessages.Count(), EqualTo(0));
+            Assert.That(receiver.ReceivedMessages.Count(), Is.EqualTo(0));
             invoker.Trigger(handle);
             receiver.WaitMessages(1);
 
@@ -79,7 +79,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Events
 
             receiver.WaitMessages(2);
             Thread.Sleep(500);
-            Expect(receiver.ReceivedMessages.Count(), EqualTo(2));
+            Assert.That(receiver.ReceivedMessages.Count(), Is.EqualTo(2));
         }
 
         class TestMessage : Message { }

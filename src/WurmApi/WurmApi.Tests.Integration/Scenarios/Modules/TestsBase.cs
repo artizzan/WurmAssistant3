@@ -1,11 +1,11 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using System.Threading;
 using NUnit.Framework;
 
 namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules
 {
-    class TestsBase : AssertionHelper
+    class TestsBase
     {
         internal string TestPaksDirFullPath { get; private set; }
         internal string TestPaksZippedDirFullPath { get; private set; }

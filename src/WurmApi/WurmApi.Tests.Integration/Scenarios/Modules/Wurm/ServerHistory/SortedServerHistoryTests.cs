@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using AldursLab.WurmApi.Modules.Wurm.ServerHistory;
 using AldursLab.WurmApi.Modules.Wurm.ServerHistory.PersistentModel;
 using AldursLab.WurmApi.PersistentObjects;
@@ -9,7 +9,7 @@ using NUnit.Framework;
 namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.ServerHistory
 {
     [TestFixture]
-    class SortedServerHistoryTests : AssertionHelper
+    class SortedServerHistoryTests
     {
         protected DirectoryHandle DataDir;
         protected SortedServerHistory System;
@@ -41,17 +41,17 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.ServerHisto
                 new ServerStamp() { ServerName = serverNameC, Timestamp = dateTime3.AddSeconds(1) }
                 );
 
-            Expect(System.TryGetServerAtStamp(dateTime1.AddSeconds(-1)), Null);
-            Expect(System.TryGetServerAtStamp(dateTime1), EqualTo(serverNameA));
-            Expect(System.TryGetServerAtStamp(dateTime1.AddSeconds(1)), EqualTo(serverNameA));
+            Assert.That(System.TryGetServerAtStamp(dateTime1.AddSeconds(-1)), Is.Null);
+            Assert.That(System.TryGetServerAtStamp(dateTime1), Is.EqualTo(serverNameA));
+            Assert.That(System.TryGetServerAtStamp(dateTime1.AddSeconds(1)), Is.EqualTo(serverNameA));
 
-            Expect(System.TryGetServerAtStamp(dateTime2.AddSeconds(-1)), EqualTo(serverNameA));
-            Expect(System.TryGetServerAtStamp(dateTime2), EqualTo(serverNameB));
-            Expect(System.TryGetServerAtStamp(dateTime2.AddSeconds(1)), EqualTo(serverNameB));
+            Assert.That(System.TryGetServerAtStamp(dateTime2.AddSeconds(-1)), Is.EqualTo(serverNameA));
+            Assert.That(System.TryGetServerAtStamp(dateTime2), Is.EqualTo(serverNameB));
+            Assert.That(System.TryGetServerAtStamp(dateTime2.AddSeconds(1)), Is.EqualTo(serverNameB));
 
-            Expect(System.TryGetServerAtStamp(dateTime3.AddSeconds(-1)), EqualTo(serverNameB));
-            Expect(System.TryGetServerAtStamp(dateTime3), EqualTo(serverNameC));
-            Expect(System.TryGetServerAtStamp(dateTime3.AddSeconds(1)), EqualTo(serverNameC));
+            Assert.That(System.TryGetServerAtStamp(dateTime3.AddSeconds(-1)), Is.EqualTo(serverNameB));
+            Assert.That(System.TryGetServerAtStamp(dateTime3), Is.EqualTo(serverNameC));
+            Assert.That(System.TryGetServerAtStamp(dateTime3.AddSeconds(1)), Is.EqualTo(serverNameC));
         }
     }
 }

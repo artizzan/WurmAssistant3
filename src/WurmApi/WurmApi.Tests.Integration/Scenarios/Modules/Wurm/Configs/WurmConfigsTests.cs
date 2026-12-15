@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using AldursLab.WurmApi.Tests.Integration.Builders.WurmClient;
 using AldursLab.WurmApi.Tests.Integration.Helpers;
@@ -52,7 +52,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Configs
         {
             IWurmConfig config = System.GetConfig(configMock.Name);
 
-            Expect(config.NoSkillMessageOnFavorChange, False);
+            Assert.That(config.NoSkillMessageOnFavorChange, Is.False);
 
             var configAwaiter = new EventAwaiter<EventArgs>();
             config.ConfigChanged += configAwaiter.Handle;
@@ -61,14 +61,14 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Configs
 
             awaiter.WaitInvocations(2, 10000);
 
-            Expect(config.NoSkillMessageOnFavorChange, True);
+            Assert.That(config.NoSkillMessageOnFavorChange, Is.True);
         }
 
         [Test]
         public void GetsName()
         {
             IWurmConfig config = System.GetConfig(configMock.Name);
-            Expect(config.Name, EqualTo(configMock.Name));
+            Assert.That(config.Name, Is.EqualTo(configMock.Name));
         }
 
         [Test]
@@ -76,7 +76,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Configs
         {
             var configMock2 = ClientMock.AddConfig("batmobile2");
             var config2 = WaitUntilConfigAvailable(configMock2.Name);
-            Expect(config2.Name, EqualTo(configMock2.Name).IgnoreCase);
+            Assert.That(config2.Name, Is.EqualTo(configMock2.Name).IgnoreCase);
         }
 
         IWurmConfig WaitUntilConfigAvailable(string configName)

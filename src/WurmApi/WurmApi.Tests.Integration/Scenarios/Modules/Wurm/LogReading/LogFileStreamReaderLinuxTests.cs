@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.IO;
 using AldursLab.WurmApi.Modules.Wurm.LogReading;
 using AldursLab.WurmApi.Tests.Integration.TempDirs;
@@ -49,9 +49,9 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogReading
                 {
                     lines.Add(line);
                 }
-                Expect(lines[0], EqualTo("Logging started 2015-08-16"));
-                Expect(lines[1], EqualTo("[00:08:05] You will now fight normally."));
-                Expect(lines[27], EqualTo("[00:19:43] You are no longer invulnerable."));
+                Assert.That(lines[0], Is.EqualTo("Logging started 2015-08-16"));
+                Assert.That(lines[1], Is.EqualTo("[00:08:05] You will now fight normally."));
+                Assert.That(lines[27], Is.EqualTo("[00:19:43] You are no longer invulnerable."));
             }
         }
 
@@ -66,8 +66,8 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogReading
                 {
                     lines.Add(line);
                 }
-                Expect(lines[0], EqualTo("[00:08:05] Baloo is logged in on Xanadu."));
-                Expect(lines[24], EqualTo("[00:19:43] You are no longer invulnerable."));
+                Assert.That(lines[0], Is.EqualTo("[00:08:05] Baloo is logged in on Xanadu."));
+                Assert.That(lines[24], Is.EqualTo("[00:19:43] You are no longer invulnerable."));
             }
         }
 
@@ -76,7 +76,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.LogReading
         {
             using (var reader = system.CreateWithLineCountFastForward(sampleLogFilePath, 28))
             {
-                Expect(reader.TryReadNextLine(), Null);
+                Assert.That(reader.TryReadNextLine(), Is.Null);
             }
         }
     }

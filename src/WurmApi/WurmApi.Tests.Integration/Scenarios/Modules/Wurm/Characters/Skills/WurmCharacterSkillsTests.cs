@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -45,8 +45,8 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Characters.
             var skill = await TestguySkills.TryGetCurrentSkillLevelAsync("Masonry",
                 new ServerGroup("FREEDOM"), 
                 TimeSpan.FromDays(1000));
-            Expect(skill, !Null);
-            Expect(skill.Value, EqualTo(58.751f));
+            Assert.That(skill, Is.Not.Null);
+            Assert.That(skill.Value, Is.EqualTo(58.751f));
         }
 
         [Test]
@@ -55,7 +55,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Characters.
             var skill = await TestguytwoSkills.TryGetCurrentSkillLevelAsync("Masonry",
                 new ServerGroup("FREEDOM"),
                 TimeSpan.FromDays(1000));
-            Expect(skill.Value, EqualTo(73.73132f));
+            Assert.That(skill.Value, Is.EqualTo(73.73132f));
         }
 
         /// <summary>
@@ -70,7 +70,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Characters.
             var skill = await TestguytwoSkills.TryGetCurrentSkillLevelAsync("Masonry",
                 new ServerGroup("FREEDOM"),
                 TimeSpan.FromDays(1000));
-            Expect(skill.Value, EqualTo(73.73132f));
+            Assert.That(skill.Value, Is.EqualTo(73.73132f));
 
             // allow file watcher to begin tracking directories
             await Task.Delay(500);
@@ -90,7 +90,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Characters.
             skill = await TestguytwoSkills.TryGetCurrentSkillLevelAsync("Masonry",
                 new ServerGroup("FREEDOM"),
                 TimeSpan.FromDays(1000));
-            Expect(skill.Value, EqualTo(80f));
+            Assert.That(skill.Value, Is.EqualTo(80f));
         }
 
         [Test]
@@ -117,7 +117,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Characters.
             awaiter.WaitUntilMatch(list => list.Any(args => args.HasSkillChanged("Masonry")));
 
             var skill = await skillApi.TryGetCurrentSkillLevelAsync("Masonry", new ServerGroup("FREEDOM"), TimeSpan.MaxValue);
-            Expect(skill.Value, EqualTo(58.754f));
+            Assert.That(skill.Value, Is.EqualTo(58.754f));
         }
     }
 }

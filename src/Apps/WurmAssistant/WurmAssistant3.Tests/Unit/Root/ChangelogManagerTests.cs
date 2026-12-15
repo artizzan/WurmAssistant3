@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -12,7 +12,7 @@ using Telerik.JustMock.AutoMock;
 
 namespace AldursLab.WurmAssistant3.Tests.Unit.Root
 {
-    class ChangelogManagerTests : AssertionHelper
+    class ChangelogManagerTests
     {
         DirectoryHandle tempDir;
         string fileName = "changelog-raw.txt";
@@ -34,8 +34,8 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Root
         public void ParsingResultShouldMatchExpectedOutput()
         {
             var changes = container.Instance.GetNewChanges();
-            Expect(NormalizeCrLf(changes), Contains(NormalizeCrLf(ExpectedOutput1)));
-            Expect(NormalizeCrLf(changes), Contains(NormalizeCrLf(ExpectedOutput2)));
+            Assert.That(NormalizeCrLf(changes), Does.Contain(NormalizeCrLf(ExpectedOutput1)));
+            Assert.That(NormalizeCrLf(changes), Does.Contain(NormalizeCrLf(ExpectedOutput2)));
         }
 
         [Test]
@@ -43,8 +43,8 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Root
         {
             container.Instance.LastKnownChangeDate = new DateTimeOffset(2015, 9, 29, 21, 18, 39, TimeSpan.FromHours(2));
             var changes = container.Instance.GetNewChanges();
-            Expect(NormalizeCrLf(changes), Contains(NormalizeCrLf(ExpectedPartialOutput1)));
-            Expect(NormalizeCrLf(changes), Contains(NormalizeCrLf(ExpectedPartialOutput2)));
+            Assert.That(NormalizeCrLf(changes), Does.Contain(NormalizeCrLf(ExpectedPartialOutput1)));
+            Assert.That(NormalizeCrLf(changes), Does.Contain(NormalizeCrLf(ExpectedPartialOutput2)));
         }
 
         private string NormalizeCrLf(string input)

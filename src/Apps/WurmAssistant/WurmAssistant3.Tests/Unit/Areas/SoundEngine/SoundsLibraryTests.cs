@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -42,10 +42,10 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Areas.SoundEngine
             Service.Import(sourcePath);
 
             var sound = Service.GetAllSounds().Single();
-            Expect(sound.Name, EqualTo("bvvt"));
-            Expect(sound.FileFullName.Contains(sound.Id.ToString() + sourceExtension));
-            Expect(File.Exists(Path.Combine(soundBankDir, sound.FileFullName)));
-            Expect(eventFired, True);
+            Assert.That(sound.Name, Is.EqualTo("bvvt"));
+            Assert.That(sound.FileFullName.Contains(sound.Id.ToString() + sourceExtension), Is.True);
+            Assert.That(File.Exists(Path.Combine(soundBankDir, sound.FileFullName)), Is.True);
+            Assert.That(eventFired, Is.True);
         }
 
         [Test]
@@ -58,10 +58,10 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Areas.SoundEngine
             Service.AdjustVolume(sound, 0.9f);
 
             var verifySound = Service.TryGetSound(sound.Id);
-            Expect(verifySound, !Null);
-            Expect(verifySound.Name, EqualTo("test"));
-            Expect(verifySound.AdjustedVolume, EqualTo(0.9f));
-            Expect(eventFired, True);
+            Assert.That(verifySound, Is.Not.Null);
+            Assert.That(verifySound.Name, Is.EqualTo("test"));
+            Assert.That(verifySound.AdjustedVolume, Is.EqualTo(0.9f));
+            Assert.That(eventFired, Is.True);
         }
 
         [Test]
@@ -72,10 +72,10 @@ namespace AldursLab.WurmAssistant3.Tests.Unit.Areas.SoundEngine
             Service.SoundsChanged += (sender, args) => eventFired = true;
             Service.Remove(sound);
 
-            Expect(Service.TryGetSound(sound.Id), Null);
-            Expect(Service.GetAllSounds().FirstOrDefault(resource => resource.Id == sound.Id), Null);
-            Expect(eventFired, True);
-            Expect(Directory.GetFiles(soundBankDir).Length, EqualTo(0));
+            Assert.That(Service.TryGetSound(sound.Id), Is.Null);
+            Assert.That(Service.GetAllSounds().FirstOrDefault(resource => resource.Id == sound.Id), Is.Null);
+            Assert.That(eventFired, Is.True);
+            Assert.That(Directory.GetFiles(soundBankDir).Length, Is.EqualTo(0));
         }
 
         ISoundResource SetupSingleSound()

@@ -1,4 +1,4 @@
-﻿using System.Threading;
+using System.Threading;
 using System.Threading.Tasks;
 using AldursLab.WurmApi.Tests.Integration.Helpers;
 using AldursLab.WurmApi.Utility;
@@ -6,7 +6,7 @@ using NUnit.Framework;
 
 namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Utility
 {
-    public class SignallizableThreadedOperationTests : AssertionHelper
+    public class SignallizableThreadedOperationTests
     {
         [Test]
         public void ExecutesOnSignals()
@@ -16,15 +16,15 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Utility
             var op = new RepeatableThreadedOperation(() => testVal++);
             Thread.Sleep(100);
 
-            Expect(testVal, EqualTo(0));
+            Assert.That(testVal, Is.EqualTo(0));
             op.Signal();
             Thread.Sleep(100);
 
-            Expect(testVal, EqualTo(1));
+            Assert.That(testVal, Is.EqualTo(1));
             op.Signal();
             Thread.Sleep(100);
 
-            Expect(testVal, EqualTo(2));
+            Assert.That(testVal, Is.EqualTo(2));
         }
 
         [Test]
@@ -49,7 +49,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Utility
             // after enough time, assert that operation executed twice
             // once at the beginning, once for multiple further signals
             Thread.Sleep(300);
-            Expect(testVal, EqualTo(2));
+            Assert.That(testVal, Is.EqualTo(2));
         }
 
         [Test]
@@ -60,26 +60,26 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Utility
             {
                 testVal++;
             });
-            Expect(testVal, EqualTo(0));
-            Expect(op.OperationCompletedAtLeastOnce, False);
+            Assert.That(testVal, Is.EqualTo(0));
+            Assert.That(op.OperationCompletedAtLeastOnce, Is.False);
 
             op.Signal();
             await op.OperationCompletedAtLeastOnceAwaiter;
 
-            Expect(testVal, EqualTo(1));
-            Expect(op.OperationCompletedAtLeastOnce, True);
+            Assert.That(testVal, Is.EqualTo(1));
+            Assert.That(op.OperationCompletedAtLeastOnce, Is.True);
 
             op.Signal();
             await Task.Delay(100);
 
-            Expect(testVal, EqualTo(2));
-            Expect(op.OperationCompletedAtLeastOnce, True);
+            Assert.That(testVal, Is.EqualTo(2));
+            Assert.That(op.OperationCompletedAtLeastOnce, Is.True);
 
             op.Signal();
             await Task.Delay(100);
 
-            Expect(testVal, EqualTo(3));
-            Expect(op.OperationCompletedAtLeastOnce, True);
+            Assert.That(testVal, Is.EqualTo(3));
+            Assert.That(op.OperationCompletedAtLeastOnce, Is.True);
         }
 
         [Test]
@@ -107,8 +107,8 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Utility
 
             await Task.Delay(200);
 
-            Expect(op.OperationCompletedAtLeastOnce, False);
-            Expect(anyAwaiterCompleted, False);
+            Assert.That(op.OperationCompletedAtLeastOnce, Is.False);
+            Assert.That(anyAwaiterCompleted, Is.False);
         }
 
         [Test]

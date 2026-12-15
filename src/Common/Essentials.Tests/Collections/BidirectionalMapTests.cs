@@ -1,10 +1,10 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using AldursLab.Essentials.Collections;
 using NUnit.Framework;
 
 namespace AldursLab.Essentials.Tests.Collections
 {
-    public class BidirectionalMapTests : AssertionHelper
+    public class BidirectionalMapTests
     {
         BidirectionalMap<int, string> map;
 
@@ -41,18 +41,18 @@ namespace AldursLab.Essentials.Tests.Collections
 
         void AssertGets(int key1, string key2)
         {
-            Expect(map.GetByKey1(key1), EqualTo(key2));
-            Expect(map.GetByKey2(key2), EqualTo(key1));
+            Assert.That(map.GetByKey1(key1), Is.EqualTo(key2));
+            Assert.That(map.GetByKey2(key2), Is.EqualTo(key1));
 
             int outkey1;
             string outkey2;
             var outkey1Result = map.TryGetByKey1(key1, out outkey2);
             var outkey2Result = map.TryGetByKey2(key2, out outkey1);
 
-            Expect(outkey1, EqualTo(key1));
-            Expect(outkey2, EqualTo(key2));
-            Expect(outkey1Result, True);
-            Expect(outkey2Result, True);
+            Assert.That(outkey1, Is.EqualTo(key1));
+            Assert.That(outkey2, Is.EqualTo(key2));
+            Assert.That(outkey1Result, Is.True);
+            Assert.That(outkey2Result, Is.True);
         }
 
         void AssertNotGets(int key1, string key2)
@@ -65,10 +65,10 @@ namespace AldursLab.Essentials.Tests.Collections
             var outkey1Result = map.TryGetByKey1(key1, out outkey2);
             var outkey2Result = map.TryGetByKey2(key2, out outkey1);
 
-            Expect(outkey1, EqualTo(default(int)));
-            Expect(outkey2, Null);
-            Expect(outkey1Result, False);
-            Expect(outkey2Result, False);
+            Assert.That(outkey1, Is.EqualTo(default(int)));
+            Assert.That(outkey2, Is.Null);
+            Assert.That(outkey1Result, Is.False);
+            Assert.That(outkey2Result, Is.False);
         }
     }
 }

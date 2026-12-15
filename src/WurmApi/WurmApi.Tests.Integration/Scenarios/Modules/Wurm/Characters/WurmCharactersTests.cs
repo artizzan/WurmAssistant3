@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -25,7 +25,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Characters
         public void All_ReturnsAny()
         {
             var all = System.All;
-            Expect(all.Count(), GreaterThan(0));
+            Assert.That(all.Count(), Is.GreaterThan(0));
         }
 
         [Test]
@@ -54,27 +54,27 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Characters
             [Test]
             public void Name_Gets()
             {
-                Expect(wurmCharacter.Name, EqualTo(new CharacterName("Testguy")));
+                Assert.That(wurmCharacter.Name, Is.EqualTo(new CharacterName("Testguy")));
             }
 
             [Test]
             public void CurrentConfig_Gets()
             {
-                Expect(wurmCharacter.CurrentConfig, !Null);
+                Assert.That(wurmCharacter.CurrentConfig, Is.Not.Null);
             }
 
             [Test]
             public async Task GetHistoricServerAtLogStamp_Gets()
             {
                 var server = await wurmCharacter.TryGetHistoricServerAtLogStampAsync(new DateTime(2014, 12, 15));
-                Expect(server.ServerName, EqualTo(new ServerName("Exodus")));
+                Assert.That(server.ServerName, Is.EqualTo(new ServerName("Exodus")));
             }
 
             [Test]
             public async Task GetCurrentServer()
             {
                 var server = await wurmCharacter.TryGetCurrentServerAsync();
-                Expect(server.ServerName, EqualTo(new ServerName("Exodus")));
+                Assert.That(server.ServerName, Is.EqualTo(new ServerName("Exodus")));
             }
 
             [Test]
@@ -108,7 +108,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Characters
                             list.Any(args => args.ServerName == new ServerName("Exodus")));
 
                     var server = await character.TryGetCurrentServerAsync();
-                    Expect(server.ServerName, EqualTo(new ServerName("Exodus")));
+                    Assert.That(server.ServerName, Is.EqualTo(new ServerName("Exodus")));
 
                     Trace.WriteLine(
                         "writing second event");
@@ -120,7 +120,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Characters
                             list.Any(args => args.ServerName == new ServerName("Deliverance")));
 
                     server = await character.TryGetCurrentServerAsync();
-                    Expect(server.ServerName, EqualTo(new ServerName("Deliverance")));
+                    Assert.That(server.ServerName, Is.EqualTo(new ServerName("Deliverance")));
 
                     Trace.WriteLine("writing third event");
                     playerdir.Logs.WriteEventLog(
@@ -131,7 +131,7 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Characters
                             list.Any(args => args.ServerName == new ServerName("Deliverance")));
 
                     server = await character.TryGetCurrentServerAsync();
-                    Expect(server.ServerName, EqualTo(new ServerName("Deliverance")));
+                    Assert.That(server.ServerName, Is.EqualTo(new ServerName("Deliverance")));
                 }
             }
         }
