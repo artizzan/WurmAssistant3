@@ -38,6 +38,8 @@ namespace AldursLab.WurmApi.Modules.Wurm.Characters.Skills
 
         readonly PublicEvent onSkillsChanged;
 
+        internal event EventHandler SkillDumpFileChanged;
+
         public WurmCharacterSkills([NotNull] IWurmCharacter character, [NotNull] IPublicEventInvoker publicEventInvoker,
             [NotNull] IWurmLogsMonitorInternal logsMonitor, [NotNull] IWurmLogsHistory logsHistory,
             [NotNull] IWurmApiLogger logger, IWurmPaths wurmPaths,
@@ -57,6 +59,7 @@ namespace AldursLab.WurmApi.Modules.Wurm.Characters.Skills
 
             skillsMap = new SkillsMap();
             skillDumps = new SkillDumpsManager(character, wurmPaths, logger);
+            skillDumps.FileChanged += SkillDumpsOnFileChanged;
 
             UpdateCurrentServer();
 
@@ -73,6 +76,11 @@ namespace AldursLab.WurmApi.Modules.Wurm.Characters.Skills
         void InvokeOnSkillsChanged()
         {
             SkillsChanged.SafeInvoke(this, new SkillsChangedEventArgs(TakeChangedSkills()));
+        }
+
+        void SkillDumpsOnFileChanged(object sender, EventArgs eventArgs)
+        {
+            SkillDumpFileChanged?.Invoke(this, eventArgs);
         }
 
         SkillInfo[] TakeChangedSkills()
@@ -260,6 +268,7 @@ namespace AldursLab.WurmApi.Modules.Wurm.Characters.Skills
 
         public void Dispose()
         {
+            skillDumps.FileChanged -= SkillDumpsOnFileChanged;
             skillDumps.Dispose();
         }
     }
