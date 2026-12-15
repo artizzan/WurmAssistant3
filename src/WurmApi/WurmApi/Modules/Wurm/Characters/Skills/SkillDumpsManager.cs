@@ -24,6 +24,8 @@ namespace AldursLab.WurmApi.Modules.Wurm.Characters.Skills
         DateTimeOffset lastRebuild = DateTimeOffset.MinValue;
         readonly FileSystemWatcher skillDumpFilesMonitor;
 
+        internal event EventHandler FileChanged;
+
         public SkillDumpsManager([NotNull] IWurmCharacter character, [NotNull] IWurmPaths wurmPaths, IWurmApiLogger logger)
         {
             if (character == null) throw new ArgumentNullException(nameof(character));
@@ -49,6 +51,7 @@ namespace AldursLab.WurmApi.Modules.Wurm.Characters.Skills
         void SkillDumpFilesMonitorOnChanged(object sender, FileSystemEventArgs fileSystemEventArgs)
         {
             lastSpottedNewFile = Time.Get.LocalNowOffset;
+            FileChanged?.Invoke(this, EventArgs.Empty);
         }
 
         /// <summary>

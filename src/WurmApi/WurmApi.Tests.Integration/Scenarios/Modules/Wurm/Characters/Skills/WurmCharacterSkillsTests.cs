@@ -2,6 +2,7 @@
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using AldursLab.WurmApi.Modules.Wurm.Characters.Skills;
 using AldursLab.WurmApi.Tests.Integration.Builders.WurmClient;
 using AldursLab.WurmApi.Tests.Integration.Helpers;
 using NUnit.Framework;
@@ -72,25 +73,34 @@ namespace AldursLab.WurmApi.Tests.Integration.Scenarios.Modules.Wurm.Characters.
                 TimeSpan.FromDays(1000));
             Expect(skill.Value, EqualTo(73.73132f));
 
-            // allow file watcher to begin tracking directories
-            await Task.Delay(500);
+            var skillsApi = (WurmCharacterSkills)TestguytwoSkills;
+            var fileChanged = new TaskCompletionSource<bool>();
+            EventHandler fileChangedHandler = (sender, args) => fileChanged.TrySetResult(true);
+            skillsApi.SkillDumpFileChanged += fileChangedHandler;
 
-            DumpFileBuilder builder = new DumpFileBuilder(
-                new DirectoryInfo(Path.Combine(ClientMock.InstallDirectory.FullPath, "players", "Testguytwo", "dumps")));
+            try
+            {
+                DumpFileBuilder builder = new DumpFileBuilder(
+                    new DirectoryInfo(Path.Combine(ClientMock.InstallDirectory.FullPath, "players", "Testguytwo", "dumps")));
 
-            builder.SetStamp(TimeStub.LocalNowOffset);
-            builder.Add(new DumpEntry() { SkillName = "Masonry", Level = 80f });
-            builder.CreateFile();
+                builder.SetStamp(TimeStub.LocalNowOffset);
+                builder.Add(new DumpEntry() { SkillName = "Masonry", Level = 80f });
+                builder.CreateFile();
 
-            timeScope.AdvanceTime(15);
+                var completedTask = await Task.WhenAny(fileChanged.Task, Task.Delay(TimeSpan.FromSeconds(5)));
+                Assert.That(completedTask, Is.SameAs(fileChanged.Task), "Timed out waiting for the skill dump file watcher.");
 
-            // allow system to pick up the file change and set cache as dirty
-            await Task.Delay(500);
+                timeScope.AdvanceTime(15);
 
-            skill = await TestguytwoSkills.TryGetCurrentSkillLevelAsync("Masonry",
-                new ServerGroup("FREEDOM"),
-                TimeSpan.FromDays(1000));
-            Expect(skill.Value, EqualTo(80f));
+                skill = await TestguytwoSkills.TryGetCurrentSkillLevelAsync("Masonry",
+                    new ServerGroup("FREEDOM"),
+                    TimeSpan.FromDays(1000));
+                Expect(skill.Value, EqualTo(80f));
+            }
+            finally
+            {
+                skillsApi.SkillDumpFileChanged -= fileChangedHandler;
+            }
         }
 
         [Test]
