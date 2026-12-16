@@ -76,15 +76,15 @@ namespace AldursLab.WurmAssistant3.Areas.RevealCreatures
                                    .Select(entry =>
                                    {
                                        var match = Regex.Match(entry.Content,
-                                           @"The (.+?) is (.+)",
+                                           @"(The )?(.+?) is (.+)",
                                            RegexOptions.IgnoreCase | RegexOptions.Compiled);
                                        if (match.Success)
                                        {
                                            return new FindResult()
                                            {
-                                               Creature = match.Groups[1].Value,
-                                               Direction = Direction.CreateFromLogEntryString(match.Groups[2].Value),
-                                               Distance = Distance.CreateFromLogEntryString(match.Groups[2].Value)
+                                               Creature = match.Groups[2].Value,
+                                               Direction = Direction.CreateFromLogEntryString(match.Groups[3].Value),
+                                               Distance = Distance.CreateFromLogEntryString(match.Groups[3].Value)
                                            };
                                        }
                                        else
